@@ -17,40 +17,33 @@ window.TRINITY = {
 
   hero: { image: 'assets/img/hero.jpg', alt: 'Garden path at dusk leading to a lit stone-wall patio under a cedar pergola' }, // Trinity project
 
-  // Our story — the founder's own words (Trinity's Instagram series), one beat per scroll step.
+  // Our story — Trinity's own copy, one beat per scroll step.
   // `chapter` indexes story.chapters; body may use <b> for emphasis; the last beat closes on the Trinity mark.
-  // Photos are crops of the posts until the original files arrive.
   story: {
     intro: { image: 'assets/img/story/story-founder.jpg', tagline: 'Behind every project we build' },
     chapters: [
-      { logo: 'scaping', numeral: 'I', name: 'Cali Scaping', note: 'Outside · since 2021' },
-      { logo: 'home', numeral: 'II', name: 'Cali Home Improvements', note: 'Inside' },
-      { logo: 'tmb', numeral: 'III', name: 'Trinity Master Builders', note: 'Together' },
+      { logos: ['tmb'], name: 'Trinity Master Builders' },
+      { logos: ['scaping'], name: 'Cali Scaping' },
+      { logos: ['home', 'water'], name: 'Cali Home Improvements & Cali WaterScapes' },
+      { logos: ['tmb'], name: 'Trinity Master Builders' },
     ],
+    // `images` stays empty until the client delivers the photos; a beat without photos uses the text layout
     beats: [
-      { chapter: 0, title: 'It started with my father.',
-        body: 'He was a jack-of-all-trades and <b>my greatest mentor.</b> Growing up at his side, I didn\u2019t just learn how to build. <b>I learned</b> to listen to nature, work with intention, and show up with total pride in <b>everything I touched.</b>',
-        images: [{ src: 'assets/img/story/story-founder.jpg', alt: 'The founder standing on a newly built retaining wall and stone stairs' }] },
-      { chapter: 0, title: 'Working with nature, not against it.',
-        body: '<b>He taught me</b> that outdoor spaces aren\u2019t just dirt and stones; they are <b>where memories happen.</b> Long before launching <b>Cali Scaping in 2021,</b> the foundation was already laid in those quiet afternoon lessons about <b>resourcefulness, care, and creative problem-solving.</b>',
-        images: [{ src: 'assets/img/story/story-garden.jpg', alt: 'Drought-tolerant garden with a stepping-stone path and flowering lilac' }, { src: 'assets/img/story/story-stone.jpg', alt: 'Standing stone in a river-rock garden bed' }] },
-      { chapter: 0, title: 'Scaping your dreams.',
-        body: 'That\u2019s where our name comes from. \u201cCali\u201d grounds us in home, but \u201cScaping\u201d comes from <b>taking what exists in your imagination</b> and carefully shaping it into reality. Every project is my <b>opportunity to honor</b> what he taught me: to <b>transform a space</b> into something that truly <b>changes how you live.</b>',
-        images: [{ src: 'assets/img/story/story-house.jpg', alt: 'Terraced hillside garden with flagstone paths and a horizontal cedar fence' }] },
-      { chapter: 0, title: 'Carrying the torch every day.',
-        body: 'Today, those quiet lessons are the exact reason our work is recognized <b>with industry awards.</b> <b>Behind every award</b> is the spirit of the man who taught me to do things right. <b>Every space we transform</b> is my way of <b>honoring his memory</b> and saying thank you.',
-        images: [{ src: 'assets/img/story/story-award.jpg', alt: 'The founder receiving a CLCA landscape award' }] },
-      { chapter: 1, title: '\u201cCan you bring this inside?\u201d',
-        body: 'After years of <b>transforming yards</b> and engineering outdoor spaces through Cali Scaping, something special started happening. Our clients would walk out into their newly built backyards, look back at their houses, and ask: <b>\u201cCan you bring this same level of craftsmanship inside?\u201d</b>',
-        images: [{ src: 'assets/img/scaping.webp', alt: 'Cedar deck opening onto a stone-path garden with outdoor kitchen and fire pit' }] },
-      { chapter: 1, title: 'Built on earned trust.',
-        body: 'Finding <b>a contractor you can actually trust</b> with your home isn\u2019t easy. You already knew our work ethic, our transparency, and <b>our refusal to cut corners outdoors.</b> <b>Cali Home</b> was born out of that exact bond, to give our clients a <b>seamless, worry-free experience</b> for their entire property, from the inside out.',
-        images: [{ src: 'assets/img/story/story-kitchen.jpg', alt: 'Remodeled kitchen with warm under-cabinet lighting and wood floors' }, { src: 'assets/img/story/story-kitchen-2.jpg', alt: 'Open kitchen with a waterfall island and glass pantry' }] },
-      { chapter: 1, title: 'Elevating how you live indoors.',
-        body: '\u201cCali\u201d still grounds us in home, but <b>Cali Home</b> focuses on the sanctuary within your walls. From <b>custom kitchen</b> redesigns to complete interior transformations, <b>we apply the same structural integrity,</b> budget transparency, and master craftsmanship to your <b>indoor living spaces.</b>',
-        images: [{ src: 'assets/img/story/story-bath.jpg', alt: 'Remodeled bathroom with backlit vanity mirror and veined stone walls' }] },
-      { chapter: 2, mark: true, title: 'One name. Every space.',
-        body: 'The garden, the rooms, and next, the water. <b>Cali Scaping, Cali Home Improvements and Cali WaterScapes</b> now stand together as <b>Trinity Master Builders:</b> one standard, carried from the first idea to the final detail.' },
+      { chapter: 0, kicker: 'Our beginning', title: 'Built from the Ground\u00a0Up\u2060\u2014<wbr>Literally.',
+        body: ['What started as a passion for transforming outdoor spaces evolved into <b>a full-service building group,</b> shaped by <b>our clients\u2019 trust</b> and backed by <b>years of licensed craftsmanship.</b>'],
+        images: [] },
+      { chapter: 1, kicker: 'Chapter 1', title: 'Mastering the Outdoors with Cali Scaping',
+        body: ['Every great home starts with the land it sits on. Trinity Master Builders began with <b>Cali Scaping,</b> born from a clear mission: to bring <b>architectural precision, honest work, and lasting beauty</b> to outdoor living spaces across the Bay Area. Project by project, yard by yard, we earned our reputation\u2014<b>and even state recognition</b>\u2014by treating every property as if it were our own.'],
+        images: [] },
+      { chapter: 1, kicker: 'Chapter 2', title: 'When Clients Asked for More, We Prepared to Deliver It Right',
+        body: ['As our outdoor projects grew, a pattern emerged. Homeowners who trusted us with their landscapes began asking the same question: <b>\u201cCan you also remodel our kitchen? Can you build our addition? Can you handle the inside of our home with this same level of care?\u201d</b>',
+          'The demand was there, but <b>we refused to rush.</b> Taking a home from the exterior to full structural remodeling requires more than good intentions\u2014it demands <b>specialized licensing, deeper technical mastery, and proven field experience.</b> We took the time to earn our advanced contractor credentials and build upon the solid foundation <b>Cali Scaping</b> had established.'],
+        images: [] },
+      { chapter: 2, kicker: 'Chapter 3', title: 'Expanding the Craft',
+        body: ['Once the experience and licensing were firmly in place, <b>Cali Home Improvements</b> was born\u2014bringing our signature craftsmanship indoors for full-home renovations, structural additions, and custom interiors. Alongside <b>Cali WaterScapes,</b> dedicated to bespoke water features and aquatic architecture, our companies naturally converged under one roof: <b>Trinity Master Builders.</b>'],
+        images: [] },
+      { chapter: 3, kicker: 'Today', title: 'One Vision, Total Accountability', mark: true,
+        body: ['Today, Trinity Master Builders unites <b>three specialized divisions under a single standard of excellence.</b> Whether we are reimagining your backyard, engineering a custom water feature, or remodeling your entire home, you aren\u2019t just hiring a contractor\u2014<b>you are partnering with a team that earned its place, license by license, project by project.</b>'] },
     ],
   },
 
