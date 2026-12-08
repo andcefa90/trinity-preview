@@ -496,7 +496,7 @@
         .to([svg, ...q('.site__grid')], { opacity: 0, duration: 0.45 }, 2.3)
         .to(q('.site__media img'), { opacity: 0.22, scale: 1.12, duration: 0.6 }, 2.3)
         .to(svg.parentNode, { x: toCentre('x'), y: toCentre('y'), duration: 0.6, ease: 'power2.inOut' }, 2.3)
-        .to(svg.brand, { scale: 2.9, duration: 0.6, ease: 'power2.inOut' }, 2.3)
+        .to(svg.brand, { scale: () => (mob ? 2.2 : 2.5), duration: 0.6, ease: 'power2.inOut' }, 2.3)
         .to({}, { duration: 0.7 });
     });
 
