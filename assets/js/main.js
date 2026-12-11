@@ -352,9 +352,28 @@
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  // smooth travel to a scroll position, with or without Lenis (touch scrolls natively)
+  const glide = (y, duration) => {
+    if (reduce) return window.scrollTo(0, y);
+    if (lenis) return lenis.scrollTo(y, { duration, force: true });
+    const o = { y: window.scrollY };
+    gsap.to(o, { y, duration, ease: 'power2.inOut', overwrite: true, onUpdate: () => window.scrollTo(0, o.y) });
+  };
+  // a brand chapter is pinned and drawn by scrolling: arriving at it means travelling through its opening
+  // to the settled frame (logo in its ring, beside the title), never stopping on its empty first frame
+  const brandStop = (el) => {
+    const st = el && el.matches('.site') && ScrollTrigger.getAll().find((s) => s.pin && s.trigger === el);
+    return st && { start: st.start, settled: st.start + (st.end - st.start) * 0.82 };
+  };
   const scrollTo = (target) => {
     const el = typeof target === 'string' ? $(target) : target;
     if (!el) return;
+    const b = brandStop(el);
+    if (b) {
+      // from far away, jump to the chapter's start first so the opening is what plays
+      if (Math.abs(window.scrollY - b.start) > innerHeight * 1.5) lenis ? lenis.scrollTo(b.start, { immediate: true, force: true }) : window.scrollTo(0, b.start);
+      return requestAnimationFrame(() => glide(b.settled, 2.6));
+    }
     lenis ? lenis.scrollTo(el, { duration: 1.8, offset: -$('#nav').offsetHeight }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   };
 
@@ -462,8 +481,12 @@
   function pageIn() {
     document.body.classList.remove('is-loading');
     if (location.hash.length > 1 && $(location.hash)) {
-      const el = $(location.hash);
-      lenis ? lenis.scrollTo(el, { immediate: true, force: true, offset: -$('#nav').offsetHeight }) : el.scrollIntoView();
+      const el = $(location.hash), b = brandStop(el);
+      if (b) {
+        // land on the brand's first frame, then let its opening play once the curtain is up
+        lenis ? lenis.scrollTo(b.start, { immediate: true, force: true }) : window.scrollTo(0, b.start);
+        gsap.delayedCall(reduce ? 0 : 0.8, () => glide(b.settled, 2.8));
+      } else lenis ? lenis.scrollTo(el, { immediate: true, force: true, offset: -$('#nav').offsetHeight }) : el.scrollIntoView();
     }
     gsap.to(curtain, { yPercent: -100, duration: reduce ? 0 : 0.9, ease: 'expo.inOut', delay: 0.1, onComplete: () => gsap.set(curtain, { display: 'none' }) });
     tabsIn(0.45);
@@ -736,20 +759,14 @@
       .fromTo(T.icons, { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, stagger: 0.1, duration: 0.3, ease: 'back.out(2)' }, '-=0.15')
       .fromTo(T.shines, { opacity: 0 }, { opacity: 1, duration: 0.05 });
   }
+  // the mark breathes and catches the light; under the pointer it glows and the light runs across it (it never turns)
   function alive(svg, area, trigger) {
-    const loop = () => { sweep(2.6, svg); gsap.delayedCall(4.5 + Math.random() * 2.5, loop); };
+    const loop = () => { sweep(2.2, svg); gsap.delayedCall(3 + Math.random() * 1.5, loop); };
     ScrollTrigger.create({ trigger, start: 'top 40%', once: true, onEnter: () => gsap.delayedCall(0.8, loop) });
     gsap.to(svg, { y: -12, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     if (!fine) return;
-    gsap.set(svg, { transformPerspective: 900 });
-    const rx = gsap.quickTo(svg, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-    const ry = gsap.quickTo(svg, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-    area.addEventListener('pointermove', (e) => {
-      const r = svg.getBoundingClientRect();
-      ry(((e.clientX - (r.left + r.width / 2)) / r.width) * 18);
-      rx(-((e.clientY - (r.top + r.height / 2)) / r.height) * 14);
-    });
-    area.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    area.addEventListener('pointerenter', () => { svg.classList.add('is-lit'); sweep(1.2, svg); });
+    area.addEventListener('pointerleave', () => svg.classList.remove('is-lit'));
   }
   const sweep = (dur = 2.6, svg = trioMark) => gsap.fromTo(svg.parts.shineGrad,
     { attr: { gradientTransform: `translate(${-svg.parts.sweep} 0)` } },

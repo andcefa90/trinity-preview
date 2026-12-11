@@ -872,3 +872,7 @@ em.story__word { color: var(--gold-hi); }
   .nav { gap: 1rem; }
   .nav__word { font-size: 1rem; }
 }
+
+/* the Trinity mark under the pointer: a warm glow instead of movement */
+.tmb { transition: filter .8s var(--ease); }
+.tmb.tmb.is-lit { filter: brightness(1.14) saturate(1.08) drop-shadow(0 0 26px rgba(232,211,162,.55)) drop-shadow(0 24px 40px rgba(74,44,23,.2)); }
