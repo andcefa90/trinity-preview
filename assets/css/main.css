@@ -1118,3 +1118,17 @@ em.story__word { color: var(--gold-hi); }
   .story__body, .story__beat--text .story__body { margin-top: 1.4rem; }
   .story__progress { left: auto; right: var(--gutter); }
 }
+
+/* johan: words sit against the line, the photo answers on the other side — shown whole, never cropped */
+.jl__ph { width: auto; aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; }
+.jl__ph img { display: block; width: auto; height: auto; max-width: 100%; max-height: 60vh; object-fit: contain; box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+@media (min-width: 761px) {
+  .jl.is-staged .jl__open, .jl.is-staged .jl__ch { --col: min(34vw, 500px); left: calc(47vw - var(--col)); width: var(--col); }
+  .jl.is-staged .jl__num { position: static; z-index: auto; font-size: clamp(4rem, 6vw, 6.4rem); margin: 0 0 .3rem; -webkit-text-stroke: 1px rgba(232,211,162,.42); }
+  .jl.is-staged .jl__ph { position: absolute; left: calc(100% + 11vw); top: 0; bottom: 0; margin: 0; width: min(24vw, 360px); display: flex; align-items: center; }
+  .jl.is-staged .jl__ph img { max-height: min(58vh, 520px); }
+}
+@media (max-width: 760px) {
+  .jl.is-staged .jl__ph { display: flex; align-items: center; justify-content: flex-end; position: absolute; right: 0; left: auto; top: calc(var(--navh) - 52svh + 3svh); height: 34svh; margin: 0; width: 34vw; }
+  .jl.is-staged .jl__ph img { max-height: 100%; }
+}
