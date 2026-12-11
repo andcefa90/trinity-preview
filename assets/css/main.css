@@ -864,6 +864,7 @@ em.story__word { color: var(--gold-hi); }
 .nav__links a[aria-current="page"] { opacity: 1; color: var(--gold); background-image: linear-gradient(var(--gold), var(--gold)); }
 .on-dark .nav__links a[aria-current="page"] { color: var(--gold-hi); background-image: linear-gradient(var(--gold-hi), var(--gold-hi)); }
 [id] { scroll-margin-top: var(--navh); }
+.site[id] { scroll-margin-top: 0; }
 @media (min-width: 1101px) {
   .nav__menu { display: none; }
   .menu { display: none !important; }

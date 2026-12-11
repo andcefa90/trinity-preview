@@ -352,31 +352,14 @@
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-  // smooth travel to a scroll position, with or without Lenis (touch scrolls natively)
-  const glide = (y, duration) => {
-    if (reduce) return window.scrollTo(0, y);
-    // Lenis clamps to the height it last measured — pinned chapters may have grown the page since
-    if (lenis) { lenis.resize(); return lenis.scrollTo(y, { duration, force: true }); }
-    const o = { y: window.scrollY };
-    gsap.to(o, { y, duration, ease: 'power2.inOut', overwrite: true, onUpdate: () => window.scrollTo(0, o.y) });
-  };
-  // a brand chapter is pinned and drawn by scrolling: arriving at it means travelling through its opening
-  // to the settled frame (logo in its ring, beside the title), never stopping on its empty first frame
-  const brandStop = (el) => {
-    const st = el && el.matches('.site') && ScrollTrigger.getAll().find((s) => s.pin && s.trigger === el);
-    return st && { start: st.start, settled: st.start + (st.end - st.start) * 0.82 };
-  };
+  // full-screen brand chapters fill the screen under the bar; everything else stops just below it
+  const offsetFor = (el) => (el.matches('.site') ? 0 : -$('#nav').offsetHeight);
   const scrollTo = (target) => {
     const el = typeof target === 'string' ? $(target) : target;
     if (!el) return;
+    // Lenis clamps to the height it last measured; late images may have grown the page since
     lenis?.resize();
-    const b = brandStop(el);
-    if (b) {
-      // from far away, jump to the chapter's start first so the opening is what plays
-      if (Math.abs(window.scrollY - b.start) > innerHeight * 1.5) lenis ? lenis.scrollTo(b.start, { immediate: true, force: true }) : window.scrollTo(0, b.start);
-      return requestAnimationFrame(() => glide(b.settled, 2.6));
-    }
-    lenis ? lenis.scrollTo(el, { duration: 1.8, offset: -$('#nav').offsetHeight }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    lenis ? lenis.scrollTo(el, { duration: 1.8, offset: offsetFor(el) }) : window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offsetFor(el), behavior: reduce ? 'auto' : 'smooth' });
   };
 
   /* ==========================================================================
@@ -491,12 +474,9 @@
       const go = () => {
         ScrollTrigger.refresh();
         lenis?.resize();
-        const b = brandStop(el);
-        if (b) {
-          // land on the brand's first frame, then let its opening play
-          lenis ? lenis.scrollTo(b.start, { immediate: true, force: true }) : window.scrollTo(0, b.start);
-          gsap.delayedCall(reduce ? 0 : 0.6, () => glide(b.settled, 2.8));
-        } else lenis ? lenis.scrollTo(el, { immediate: true, force: true, offset: -$('#nav').offsetHeight }) : el.scrollIntoView();
+        // land on the section; a brand chapter then plays its opening by itself
+        lenis ? lenis.scrollTo(el, { immediate: true, force: true, offset: offsetFor(el) }) : window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + offsetFor(el));
+        ScrollTrigger.update();
       };
       // wait for the photos so the browser's own jump to #id (and late layout) can't cut the opening short
       document.readyState === 'complete' ? go() : addEventListener('load', () => requestAnimationFrame(go), { once: true });
@@ -637,7 +617,8 @@
       const lines = P.guides.filter((g) => g.getAttribute('pathLength'));
       const dots = P.guides.filter((g) => !g.getAttribute('pathLength'));
       if (rm) { gsap.set(svg.brand, { opacity: 1, left: '50%', top: '50%', scale: 2.2 }); gsap.set(svg, { opacity: 0.2 }); return; }
-      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, pin: $('.site__pin', sec), start: 'top top', end: '+=200%', scrub: 0.7, invalidateOnRefresh: true } })
+      // each brand is one screen; when it comes into view its opening plays by itself, start to finish (same on every device)
+      gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: sec, start: 'top 55%', toggleActions: 'play none none none' } })
         .fromTo(q('.site__media img'), { scale: 1.3, opacity: 0.15 }, { scale: 1.05, opacity: 0.55, duration: 1.4 }, 0)
         .fromTo(q('.site__grid'), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
         .fromTo(lines, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.04 }, 0.05)
@@ -653,7 +634,7 @@
         .fromTo(svg.brand, { opacity: 0, scale: 0.5, filter: 'blur(8px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'power2.out' }, 1.1)
         .to(svg.brand, { left: '50%', top: '50%', scale: 2.2, duration: 0.6, ease: 'power2.inOut' }, 1.55)
         .to(svg, { opacity: 0.18, scale: 0.92, transformOrigin: '50% 50%', duration: 0.6, ease: 'power2.inOut' }, 1.55)
-        .to({}, { duration: 0.5 });
+        .timeScale(0.8);
     });
 
     /* ---- 6 · Our story: the title overture, one beat per scroll step, then the knot ---- */
