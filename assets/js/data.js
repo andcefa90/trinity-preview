@@ -47,6 +47,40 @@ window.TRINITY = {
     ],
   },
 
+  // Selected projects — Trinity's own photography, newest first. `division` picks the label and the services page.
+  // The story/* crops come from Trinity's Instagram until the original files arrive.
+  projects: [
+    { division: 'scaping', src: 'assets/img/scaping.webp', alt: 'Cedar deck opening onto a stone-path garden with outdoor kitchen and fire pit' },
+    { division: 'home', src: 'assets/img/home-kitchen.jpg', alt: 'Remodeled kitchen with warm under-cabinet lighting' },
+    { division: 'scaping', src: 'assets/img/story/story-house.jpg', alt: 'Terraced hillside garden with flagstone paths and a horizontal cedar fence' },
+    { division: 'home', src: 'assets/img/story/story-bath.jpg', alt: 'Remodeled bathroom with backlit vanity mirror and veined stone walls' },
+    { division: 'scaping', src: 'assets/img/story/story-garden.jpg', alt: 'Drought-tolerant garden with a stepping-stone path and flowering lilac' },
+    { division: 'home', src: 'assets/img/story/story-kitchen-2.jpg', alt: 'Open kitchen with a waterfall island and glass pantry' },
+    { division: 'scaping', src: 'assets/img/story/story-stone.jpg', alt: 'Standing stone in a river-rock garden bed' },
+    { division: 'home', src: 'assets/img/story/story-kitchen.jpg', alt: 'Kitchen with warm cove lighting and stainless appliances' },
+  ],
+
+  // Journal — SAMPLE entries (published: false) that show the layout until real articles are written.
+  // In WordPress these become Posts; nothing here is a real article yet.
+  journal: [
+    { slug: 'designing-outdoor-rooms', published: false, category: 'Landscape design', date: '2026-12-01', image: 'assets/img/scaping.webp',
+      title: 'Sample article — designing an outdoor room',
+      intro: 'Placeholder introduction. This sample shows how a landscape design article will look in the journal.',
+      body: ['Placeholder body copy. Trinity will replace this sample with a real article before the journal is published.', 'Articles can mix paragraphs, photography and pull quotes in the same editorial layout used across the site.'] },
+    { slug: 'kitchen-remodel-notes', published: false, category: 'Home improvements', date: '2026-11-18', image: 'assets/img/home-kitchen.jpg',
+      title: 'Sample article — notes from a kitchen remodel',
+      intro: 'Placeholder introduction. This sample shows how a home improvement article will look in the journal.',
+      body: ['Placeholder body copy. Trinity will replace this sample with a real article before the journal is published.'] },
+    { slug: 'water-as-architecture', published: false, category: 'Water features', date: '2026-11-04', image: 'assets/img/water.jpg',
+      title: 'Sample article — water as architecture',
+      intro: 'Placeholder introduction. This sample shows how a water feature article will look in the journal.',
+      body: ['Placeholder body copy. Trinity will replace this sample with a real article before the journal is published.'] },
+    { slug: 'from-land-to-last-room', published: false, category: 'Construction insights', date: '2026-10-21', image: 'assets/img/hero.jpg',
+      title: 'Sample article — from the land to the last room',
+      intro: 'Placeholder introduction. This sample shows how a construction insights article will look in the journal.',
+      body: ['Placeholder body copy. Trinity will replace this sample with a real article before the journal is published.'] },
+  ],
+
   services: {
     scaping: {
       name: 'Cali Scaping', numeral: 'I', status: 'active',

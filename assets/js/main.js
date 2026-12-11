@@ -1,6 +1,6 @@
 /* ==========================================================================
-   TRINITY MASTER BUILDERS — mother page engine
-   The page introduces Trinity and routes to each business line.
+   TRINITY MASTER BUILDERS — site engine (every page loads it)
+   Each block runs only when its page has the elements it drives.
    GSAP + ScrollTrigger drive every moment; Lenis smooths fine-pointer wheels.
    Touch keeps native momentum and drives the same timelines.
    ========================================================================== */
@@ -9,6 +9,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const NS = 'http://www.w3.org/2000/svg';
+  const ROOT = document.documentElement.dataset.root || '';
+  const PAGE = document.documentElement.dataset.page || 'home';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (reduce) document.documentElement.classList.add('rm');
@@ -33,7 +35,8 @@
   /* ---------------- images (Unsplash id or a full URL) ---------------- */
   const src = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=78`;
   const setImg = (img, id, alt, { sizes = '100vw', eager = false } = {}) => {
-    if (/^(https?:|assets\/)/.test(id)) img.src = id;
+    if (/^(https?:|\/)/.test(id)) img.src = id;
+    else if (id.startsWith('assets/')) img.src = ROOT + id;
     else {
       img.src = src(id, 1600);
       img.srcset = [640, 1080, 1600, 2200].map((w) => `${src(id, w)} ${w}w`).join(', ');
@@ -148,23 +151,29 @@
 
   const W = D.services.water;
   const waterLive = W.status === 'active';
-  const introMark = buildMark($('#introMark'), { intro: true });
+  const introMark = $('#introMark') && buildMark($('#introMark'), { intro: true });
   const navMark = buildMark($('#navMark'), { weight: 1.5 });
+  buildMark($('#ptMark'), { weight: 1.5 });
   // Three worlds: the real Trinity mark (inlined from the brand file) — six ribbon segments, three icons
   const tmbParts = (svg) => (svg.parts = { segs: $$('.tmb-seg', svg), shines: $$('.tmb-shine', svg), icons: $$('.tmb-icon', svg), shineGrad: $('linearGradient', svg), sweep: 320 });
   const trioMark = $('#trioMark');
-  // the same mark lives again in the chooser and the close — cloned with its own ids
+  // inline on the home index; every page also carries it in a template for the chooser, the close and [data-tmb]
+  const tmbSource = trioMark || $('#tmbSource').content.querySelector('svg');
   const cloneTmb = (host, id) => {
-    const c = trioMark.cloneNode(true);
+    const c = tmbSource.cloneNode(true);
     c.id = id; c.setAttribute('class', 'tmb'); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('role');
     c.innerHTML = c.innerHTML.replace(/tmbC(\d)/g, `${id}C$1`).replace(/tmbShine/g, `${id}Shine`);
     host.appendChild(c);
     return tmbParts(c), c;
   };
-  tmbParts(trioMark);
-  const pathMark = cloneTmb($('#pathMark'), 'pathTmb');
+  if (trioMark) tmbParts(trioMark);
+  const pathMark = $('#pathMark') && cloneTmb($('#pathMark'), 'pathTmb');
   const closeMark = cloneTmb($('#closeMark'), 'closeTmb');
+  const tmbMarks = $$('[data-tmb]').map((host, i) => cloneTmb(host, `pageTmb${i}`));
+  // the drawing-board mark as a quiet companion beside a page's text
+  const pageMarks = $$('[data-build-mark]').map((svg) => buildMark(svg, { guides: true, shine: true }));
   const focusIcon = (idx) => {
+    if (!trioMark) return;
     trioMark.classList.toggle('has-focus', idx != null);
     trioMark.parts.icons.forEach((g) => g.classList.toggle('is-focus', +g.dataset.ring === idx));
   };
@@ -183,6 +192,8 @@
   buildMark($('#footMark'), { weight: 1.5 });
   // Our story: chapters and beats (copy, photos when there are any); the last beat closes on the drawing-board mark
   const ST = D.story;
+  let storyMark = null;
+  if ($('#storyBeats')) {
   setImg($('#storyIntroImg'), ST.intro.image, '', { eager: true });
   $('#storyTag').textContent = ST.intro.tagline;
   $$('.story__word').forEach((w) => (w.innerHTML = [...w.textContent].map((c) => `<span class="ch" aria-hidden="true">${c}</span>`).join('')));
@@ -199,13 +210,15 @@
   $$('.story__shot img').forEach((img) => { const [i, k] = img.dataset.k.split('-'); const im = ST.beats[i].images[k]; setImg(img, im.src, im.alt, { eager: true }); });
   $('#storyTicks').innerHTML = ST.beats.map((b, i) => `<li${i && b.chapter !== ST.beats[i - 1].chapter ? ' class="is-new"' : ''}><i></i></li>`).join('');
   $('#storyAll').textContent = String(ST.beats.length).padStart(2, '0');
-  const storyMark = buildMark($('#storyMark'), { guides: true, shine: true });
-  $$('.story__logo').forEach((l) => { const g = geom[+l.dataset.ring]; l.style.setProperty('--bx', `${50 + g.cx / 6}%`); l.style.setProperty('--by', `${50 + g.cy / 6}%`); });
+  storyMark = buildMark($('#storyMark'), { guides: true, shine: true });
+  // each brand sits in the outer half of its own ring, clear of the strands that cross the centre
+  $$('.story__logo').forEach((l) => { const g = geom[+l.dataset.ring]; l.style.setProperty('--bx', `${50 + (g.cx * 1.6) / 6}%`); l.style.setProperty('--by', `${50 + (g.cy * 1.6) / 6}%`); });
+  }
 
   /* ==========================================================================
      CONTENT (rendered from the CMS payload)
      ========================================================================== */
-  setImg($('#heroImg'), D.hero.image, D.hero.alt, { eager: true });
+  if ($('#heroImg')) setImg($('#heroImg'), D.hero.image, D.hero.alt, { eager: true });
   $$('[data-src-key]').forEach((img) => { const s = D.services[img.dataset.srcKey]; setImg(img, s.image.src, s.image.alt); });
   $$('[data-statement]').forEach((e) => (e.textContent = D.services[e.dataset.statement].statement));
   $$('[data-domain]').forEach((e) => (e.textContent = D.services[e.dataset.domain].domain));
@@ -213,12 +226,13 @@
   $$('[data-portal]').forEach((a) => { const s = D.services[a.dataset.portal]; if (s.url) a.href = s.url; });
 
   // World chapters — copy, list and links from each business line (Water follows `status`)
-  $$('.site').forEach((sec) => {
+  $$('[data-service]').forEach((sec) => {
     const key = sec.dataset.service, S = D.services[key];
     const c = key === 'water' ? S.copy[waterLive ? 'active' : 'coming_soon'] : S.copy;
     $$('[data-c]', sec).forEach((e) => (e.textContent = c[e.dataset.c] || ''));
     $$('[data-c="badge"]', sec).forEach((e) => (e.hidden = !c.badge));
-    $('[data-c-vision]', sec).innerHTML = S.vision.map((v) => `<li>${v}</li>`).join('');
+    const list = $('[data-c-vision]', sec);
+    if (list) list.innerHTML = S.vision.map((v) => `<li>${v}</li>`).join('');
     $$('[data-site-link]', sec).forEach((a) => {
       if (S.url && S.status === 'active') { a.href = S.url; a.dataset.portal = key; }
       else if (a.classList.contains('btn')) a.href = `mailto:${D.settings.email}?subject=${encodeURIComponent(`${S.name} — keep me posted`)}`;
@@ -226,7 +240,14 @@
     });
   });
 
-  const mail = $('#mailLink'); mail.href = `mailto:${D.settings.email}`; mail.textContent = D.settings.email;
+  $$('[data-email]').forEach((a) => { a.href = `mailto:${D.settings.email}`; a.textContent = D.settings.email; });
+  $$('[data-water-tag]').forEach((e) => (e.textContent = waterLive ? '' : 'Soon'));
+  $$('[data-line]').forEach((e) => (e.textContent = D.services[e.dataset.line].line));
+  // our services chooser: each world's slogan; the panels lead to that world's section below
+  $$('[data-path-page]').forEach((a) => {
+    const key = a.dataset.pathPage, S = D.services[key];
+    $('[data-path-slogan]', a).textContent = (key === 'water' ? S.copy[waterLive ? 'active' : 'coming_soon'] : S.copy).title;
+  });
   $$('[data-phone]').forEach((a) => { a.href = `tel:${D.settings.phone.replace(/\D/g, '')}`; a.textContent = D.settings.phone; });
 
   // Start a project — each business line goes to its own site; the whole property goes to Trinity by email
@@ -244,6 +265,82 @@
     else a.href = `mailto:${D.settings.email}?subject=${encodeURIComponent(`${S.name} — keep me posted`)}`;
   });
   $('#year').textContent = new Date().getFullYear();
+
+  // Selected projects — the home strip shows them all, each services section its own division
+  const DIV = { scaping: 'Cali Scaping', home: 'Cali Home Improvements', water: 'Cali WaterScapes' };
+  const shot = (p, i) => `<figure class="shot" data-cursor="${DIV[p.division]}"><img data-shot="${D.projects.indexOf(p)}"><figcaption class="mono"><span>${String(i + 1).padStart(2, '0')}</span>${DIV[p.division]}</figcaption></figure>`;
+  if ($('#projectsTrack')) $('#projectsTrack').innerHTML = D.projects.map(shot).join('');
+  $$('[data-projects]').forEach((box) => {
+    const mine = D.projects.filter((p) => p.division === box.dataset.projects);
+    box.innerHTML = mine.length
+      ? `<p class="mono division__k">Selected projects</p><div class="division__grid">${mine.map(shot).join('')}</div>`
+      : `<div class="ph"><span class="mono">Coming soon</span>Project photography for ${DIV[box.dataset.projects]} will appear here.</div>`;
+  });
+  $$('[data-shot]').forEach((img) => { const p = D.projects[+img.dataset.shot]; setImg(img, p.src, p.alt); });
+
+  // Journal — cards, category filter and the article template (?a=slug)
+  const fmtDate = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const articleUrl = (a) => `${ROOT}journal/article/?a=${a.slug}`;
+  const card = (a) => `<a class="card" href="${articleUrl(a)}" data-category="${a.category}" data-cursor="Read">
+      <figure class="card__media"><img data-card="${a.slug}"></figure>
+      <p class="mono card__meta"><span>${a.category}</span><time datetime="${a.date}">${fmtDate(a.date)}</time></p>
+      ${a.published ? '' : '<p class="mono card__draft">Sample · unpublished</p>'}
+      <h3 class="display card__title">${a.title}</h3>
+      <p class="card__intro">${a.intro}</p>
+      <span class="mono card__more">Read article <i aria-hidden="true">→</i></span></a>`;
+  const current = new URLSearchParams(location.search).get('a');
+  $$('[data-journal-list]').forEach((box) => {
+    const n = box.dataset.journalList;
+    let list = D.journal.filter((a) => !('journalSkipCurrent' in box.dataset) || a.slug !== current);
+    if (n !== 'all') list = list.slice(0, +n);
+    box.innerHTML = list.map(card).join('');
+  });
+  $$('[data-card]').forEach((img) => { const a = D.journal.find((x) => x.slug === img.dataset.card); setImg(img, a.image, ''); });
+  const filters = $('#journalFilters');
+  if (filters) {
+    const cats = ['All', ...new Set(D.journal.map((a) => a.category))];
+    filters.innerHTML = cats.map((c, i) => `<button type="button" class="chip mono" aria-pressed="${!i}">${c}</button>`).join('');
+    filters.addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      $$('.chip', filters).forEach((x) => x.setAttribute('aria-pressed', x === b));
+      $$('.journal .card').forEach((c) => (c.hidden = b.textContent !== 'All' && c.dataset.category !== b.textContent));
+      ScrollTrigger.refresh();
+    });
+  }
+  const article = $('#article');
+  if (article) {
+    const a = D.journal.find((x) => x.slug === current) || D.journal[0];
+    document.title = `${a.title} — Trinity Master Builders`;
+    $('[data-a="category"]', article).textContent = a.category;
+    const t = $('[data-a="date"]', article); t.textContent = fmtDate(a.date); t.setAttribute('datetime', a.date);
+    $('[data-a="title"]', article).textContent = a.title;
+    $('[data-a="intro"]', article).textContent = a.intro;
+    $('[data-a="body"]', article).innerHTML = (a.published ? '' : '<p class="ph"><span class="mono">Sample · unpublished</span>This entry shows the article layout. It is not a real article.</p>') + a.body.map((x) => `<p>${x}</p>`).join('');
+    setImg($('[data-a-img]', article), a.image, '', { eager: true });
+  }
+
+  // Start a project — no server is wired yet, so sending opens the visitor's email app with everything filled in
+  const form = $('#projectForm');
+  if (form) {
+    const pre = new URLSearchParams(location.search).get('division');
+    const radio = pre && $(`input[name="division"][value="${pre}"]`, form);
+    if (radio) radio.checked = true;
+    const DIVNAME = { complete: 'Complete transformation', ...DIV };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(form), note = $('#formNote');
+      const missing = ['name', 'email'].filter((k) => !String(f.get(k) || '').trim() || (k === 'email' && !form.email.checkValidity()));
+      $$('.field', form).forEach((l) => l.classList.toggle('is-invalid', missing.includes($('input,select,textarea', l)?.name)));
+      if (missing.length) { note.textContent = 'Please add your name and a valid email so we can reply.'; form[missing[0]].focus(); return; }
+      const division = DIVNAME[f.get('division')];
+      const lines = [['Name', 'name'], ['Email', 'email'], ['Phone', 'phone'], ['Project location', 'location'], ['Project type', 'type'], ['Estimated budget', 'budget']]
+        .map(([l, k]) => `${l}: ${f.get(k) || '—'}`);
+      const body = `Hi Trinity team,\n\nDivision of interest: ${division}\n${lines.join('\n')}\n\nAbout the project:\n${f.get('message') || '—'}\n`;
+      track('form_submit', { type: division, method: 'email' });
+      location.href = `mailto:${D.settings.email}?subject=${encodeURIComponent(`Project request — ${division}`)}&body=${encodeURIComponent(body)}`;
+      note.textContent = 'Your email app should open with your project details — press send to reach us. If nothing opened, write to us at the address above.';
+    });
+  }
 
   /* ==========================================================================
      SMOOTH SCROLL
@@ -264,14 +361,26 @@
   /* ==========================================================================
      NAV · MENU · CURSOR · LINKS
      ========================================================================== */
-  const menu = $('#menu'), menuBtn = $('#menuBtn');
+  const menu = $('#menu'), menuBtn = $('#menuBtn'), menuFab = $('#menuFab');
+  $$('[data-nav]').forEach((a) => { if (a.dataset.nav === PAGE) a.setAttribute('aria-current', 'page'); });
   const setMenu = (open) => {
-    menuBtn.setAttribute('aria-expanded', open);
+    [menuBtn, menuFab].forEach((b) => b.setAttribute('aria-expanded', open));
     document.body.classList.toggle('menu-open', open);
     if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); lenis?.stop(); $('a', menu).focus({ preventScroll: true }); }
     else { menu.classList.remove('is-open'); lenis?.start(); setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 900); }
   };
-  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  [menuBtn, menuFab].forEach((b) => b.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true')));
+
+  // between pages: the curtain falls, then the next page lifts it
+  const curtain = $('#pt');
+  const leave = (href) => {
+    if (reduce) { location.href = href; return; }
+    lenis?.stop();
+    gsap.set(curtain, { display: 'grid' });
+    gsap.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: 'expo.inOut', onComplete: () => { location.href = href; } });
+  };
+  addEventListener('pageshow', (e) => { if (e.persisted) { gsap.set(curtain, { yPercent: -100, display: 'none' }); lenis?.start(); } });
+  const samePage = (u) => u.origin === location.origin && u.pathname === location.pathname && u.search === location.search;
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
 
   document.addEventListener('click', (e) => {
@@ -280,22 +389,27 @@
     if (portal) { track('service_click', { service: portal.dataset.portal, url: portal.href, source: portal.closest('section,footer,nav')?.id || 'page' }); return; }
     const c = e.target.closest('a[href^="mailto:"],a[href^="tel:"]');
     if (c) { track('contact_click', { method: c.href.split(':')[0] }); return; }
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const id = a.getAttribute('href');
-    if (id.length < 2) return;
+    const a = e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin) return;
+    if (/start-a-project\/$/.test(u.pathname)) track('start_project', { source: a.closest('section,footer,header,nav')?.id || PAGE });
     e.preventDefault();
     const wasOpen = menu.classList.contains('is-open');
-    if (wasOpen) setMenu(false);
-    if (id === '#vision') track('start_project', { source: a.closest('section,footer,header')?.id || 'nav' });
-    setTimeout(() => scrollTo(id), wasOpen ? 250 : 0);
+    if (samePage(u)) {
+      // a section on this page: glide there
+      if (wasOpen) setMenu(false);
+      if (u.hash.length > 1) setTimeout(() => scrollTo(u.hash), wasOpen ? 250 : 0);
+      return;
+    }
+    leave(u.href);
   });
 
+  // the header belongs to the top of the page only: the first scroll hands over to the small menu button
   const nav = $('#nav');
   ScrollTrigger.create({
-    start: () => innerHeight, end: 'max',
-    onUpdate: (s) => nav.classList.toggle('is-hidden', s.direction === 1 && !menu.classList.contains('is-open')),
-    onLeaveBack: () => nav.classList.remove('is-hidden'),
+    start: 0, end: 'max',
+    onUpdate: (s) => document.body.classList.toggle('is-scrolled', s.scroll() > 24),
   });
 
   if (fine && !reduce) {
@@ -313,9 +427,9 @@
   /* ---------- chapter indicator + atmosphere ---------- */
   const ATMOS = { bone: '#F1E8D9', olive: '#1B1F16', walnut: '#1E140D', night: '#091014', umber: '#24170D' };
   const chapter = $('#chapter');
-  let chapterText = chapter.textContent;
+  let chapterText = chapter?.textContent;
   const setChapter = (txt) => {
-    if (txt === chapterText) return; chapterText = txt;
+    if (!chapter || txt === chapterText) return; chapterText = txt;
     gsap.timeline().to(chapter, { yPercent: -100, duration: 0.3, ease: 'power2.in' })
       .add(() => (chapter.textContent = txt)).fromTo(chapter, { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: 'expo.out' });
   };
@@ -325,14 +439,15 @@
     setChapter(sec.dataset.chapter);
   };
   const seen = new Set();
+  const base = { atmos: document.body.dataset.atmos || 'bone', dark: document.body.classList.contains('on-dark') };
   // created after the pinned narrative so their offsets include pin spacing
   const atmosTriggers = () => {
     // the active section (or the hero when none is) always owns the atmosphere
     const sync = () => {
       const a = trs.filter((t) => t.isActive).pop();
       if (a && a.trigger.id !== 'top') return setAtmos(a.trigger);
-      gsap.to(document.body, { backgroundColor: ATMOS.bone, duration: reduce ? 0 : 0.8, overwrite: 'auto' });
-      setChapter($('#top').dataset.chapter);
+      gsap.to(document.body, { backgroundColor: ATMOS[base.atmos], duration: reduce ? 0 : 0.8, overwrite: 'auto' });
+      if (!$('#top')) document.body.classList.toggle('on-dark', base.dark);
     };
     const trs = $$('[data-chapter]').map((sec) => ScrollTrigger.create({
       trigger: sec, start: 'top 50%', end: 'bottom 50%', refreshPriority: -1,
@@ -349,6 +464,17 @@
      INTRO — "Trinity is being built in front of you"
      ========================================================================== */
   const intro = $('#intro');
+  // every page but a first home visit: the curtain lifts straight onto the page
+  function pageIn() {
+    document.body.classList.remove('is-loading');
+    if (location.hash.length > 1 && $(location.hash)) {
+      const el = $(location.hash);
+      lenis ? lenis.scrollTo(el, { immediate: true, force: true }) : el.scrollIntoView();
+    }
+    gsap.to(curtain, { yPercent: -100, duration: reduce ? 0 : 0.9, ease: 'expo.inOut', delay: 0.1, onComplete: () => gsap.set(curtain, { display: 'none' }) });
+    gsap.from('#nav', { opacity: 0, y: -10, duration: 1, delay: 0.5, clearProps: 'all' });
+    drawMark(navMark, 1.4, 0.4);
+  }
   const heroLines = $$('.hero__type .mask > span');
   function heroIn() {
     document.body.classList.remove('is-loading');
@@ -357,7 +483,7 @@
       .fromTo('#heroMedia', { opacity: 0 }, { opacity: 1, duration: 1.4 }, 0.35)
       .from('#heroImg', { scale: 1.6, duration: 2.2 }, 0.35)
       .from('.hero__foot', { opacity: 0, y: 12, duration: 1 }, 0.8)
-      .from('#nav', { opacity: 0, y: -10, duration: 1 }, 0.6);
+      .from('#nav', { opacity: 0, y: -10, duration: 1, clearProps: 'all' }, 0.6);
     drawMark(navMark, 1.4, 0.5);
     return tl;
   }
@@ -371,12 +497,13 @@
   const toTop = () => { window.scrollTo(0, 0); lenis?.scrollTo(0, { immediate: true, force: true }); };
   function runIntro() {
     toTop();
-    if (reduce) { intro.remove(); heroIn(); return; }
+    gsap.set(curtain, { display: 'none' });
+    // the build plays once per visit; coming back home goes straight to the hero
+    if (reduce || sessionStorage.getItem('tmb-intro')) { intro.remove(); heroIn(); ScrollTrigger.refresh(); return; }
     const P = introMark.parts;
     const ribs = P.ribs.flat();
     const drawn = P.guides.filter((g) => g.getAttribute('pathLength'));
     const marks = P.guides.filter((g) => !g.getAttribute('pathLength'));
-    const repeat = sessionStorage.getItem('tmb-intro');
     const count = $('#introCount'); const c = { v: 0 };
     lenis?.stop();
     gsap.set([...drawn, ...P.hairs, ...ribs], { strokeDasharray: 1, strokeDashoffset: 1 });
@@ -403,7 +530,6 @@
       .to(intro, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.3, ease: 'expo.inOut' }, 5.2)
       .add(() => { heroIn(); }, 5.45)
       .add(() => { intro.remove(); ScrollTrigger.refresh(); toTop(); lenis?.start(); }, 6.6);
-    if (repeat) tl.timeScale(2.6);
     // a click or key skips ahead — never trap the visitor
     const skip = () => { if (tl.time() < 4.7) tl.time(4.7); };
     intro.addEventListener('click', skip); addEventListener('keydown', skip, { once: true });
@@ -425,8 +551,8 @@
     const vw = () => innerWidth;
 
     /* ---- 1 · Hero: window → world ---- */
-    gsap.set('#heroMedia', { clipPath: windowInset() });
-    if (!rm) {
+    if ($('#top')) gsap.set('#heroMedia', { clipPath: windowInset() });
+    if (!rm && $('#top')) {
       const hero = $('#top');
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -453,7 +579,7 @@
     }
 
     /* ---- 2 · Trio: the mark returns as an index ---- */
-    if (!rm) {
+    if (!rm && trioMark) {
       const T = trioMark.parts;
       // the ribbons arrive one by one and lock into the knot, then each world's icon settles in its ring
       gsap.timeline({ scrollTrigger: { trigger: '#trio', start: 'top 75%', end: 'center 55%', scrub: 0.8 } })
@@ -471,13 +597,7 @@
       const lines = P.guides.filter((g) => g.getAttribute('pathLength'));
       const dots = P.guides.filter((g) => !g.getAttribute('pathLength'));
       if (rm) { gsap.set(svg.brand, { opacity: 1, left: '50%', top: '50%', scale: 2.2 }); gsap.set(svg, { opacity: 0.2 }); return; }
-      // offset that brings the brand from the ring drawing to the centre of the screen
-      const toCentre = (axis) => () => {
-        const el = svg.parentNode, p = $('.site__pin', sec).getBoundingClientRect(), m = el.getBoundingClientRect();
-        const g = gsap.getProperty(el, axis); // ignore any offset already applied
-        return axis === 'x' ? p.left + p.width / 2 - (m.left - g + m.width / 2) : p.top + p.height / 2 - (m.top - g + m.height / 2);
-      };
-      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, pin: $('.site__pin', sec), start: 'top top', end: '+=300%', scrub: 0.7, invalidateOnRefresh: true } })
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, pin: $('.site__pin', sec), start: 'top top', end: '+=200%', scrub: 0.7, invalidateOnRefresh: true } })
         .fromTo(q('.site__media img'), { scale: 1.3, opacity: 0.15 }, { scale: 1.05, opacity: 0.55, duration: 1.4 }, 0)
         .fromTo(q('.site__grid'), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0)
         .fromTo(lines, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.04 }, 0.05)
@@ -488,21 +608,16 @@
         .fromTo(q('.site__title span'), { x: () => -vw() * 0.15, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: 'power2.out' }, 0.3)
         .fromTo(q('.site__title em'), { x: () => vw() * 0.15, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: 'power2.out' }, 0.3)
         .fromTo(q('.site__num, .site__line, .site__top, .site__foot'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.08, duration: 0.35, ease: 'power3.out' }, 0.9)
-        // ring → brand: the logo surfaces inside its ring, then grows out of it while the drawing recedes
+        // ring → brand: the logo surfaces inside its ring, then settles at the centre of the drawing — and stays there,
+        // beside the title and the photograph (it never takes over the screen)
         .fromTo(svg.brand, { opacity: 0, scale: 0.5, filter: 'blur(8px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'power2.out' }, 1.1)
         .to(svg.brand, { left: '50%', top: '50%', scale: 2.2, duration: 0.6, ease: 'power2.inOut' }, 1.55)
         .to(svg, { opacity: 0.18, scale: 0.92, transformOrigin: '50% 50%', duration: 0.6, ease: 'power2.inOut' }, 1.55)
-        // the brand stands alone: everything else steps back, the screen stays held on the logo
-        .to(q('.site__type, .site__top, .site__foot'), { opacity: 0, y: -16, duration: 0.45, ease: 'power2.in' }, 2.3)
-        .to([svg, ...q('.site__grid')], { opacity: 0, duration: 0.45 }, 2.3)
-        .to(q('.site__media img'), { opacity: 0.22, scale: 1.12, duration: 0.6 }, 2.3)
-        .to(svg.parentNode, { x: toCentre('x'), y: toCentre('y'), duration: 0.6, ease: 'power2.inOut' }, 2.3)
-        .to(svg.brand, { scale: () => (mob ? 2.2 : 2.5), duration: 0.6, ease: 'power2.inOut' }, 2.3)
-        .to({}, { duration: 0.7 });
+        .to({}, { duration: 0.5 });
     });
 
     /* ---- 6 · Our story: the title overture, one beat per scroll step, then the knot ---- */
-    {
+    if (storyMark) {
       const P = storyMark.parts, beats = $$('.story__beat'), n = beats.length;
       const chapters = $$('.story__chapter'), ticks = $$('#storyTicks i');
       const lines = P.guides.filter((g) => g.getAttribute('pathLength'));
@@ -564,8 +679,8 @@
       }
     }
 
-    /* ---- 7 · Start a project: the four ways in rise like the worlds before them ---- */
-    if (!rm) {
+    /* ---- 7 · Our services chooser: the four ways in rise like the worlds before them ---- */
+    if (!rm && $('#paths')) {
       gsap.fromTo('.path', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', stagger: 0.1, ease: 'power3.out',
         scrollTrigger: { trigger: '#paths', start: 'top 85%', end: 'top 35%', scrub: 0.8 } });
       gsap.fromTo('.path__media img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#paths', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -573,10 +688,36 @@
 
     /* ---- 8 · Vision · close ---- */
     if (!rm) {
-      gsap.from('.paths__head > *', { y: 40, opacity: 0, stagger: 0.1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#vision', start: 'top 70%' } });
       gsap.from('.close__title', { yPercent: 25, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.close', start: 'top 70%' } });
-      assemble(pathMark, { trigger: '#paths', start: 'top 80%', end: 'top 35%', scrub: 0.8 });
+      if (pathMark) assemble(pathMark, { trigger: '#paths', start: 'top 80%', end: 'top 35%', scrub: 0.8 });
       assemble(closeMark, { trigger: '.close', start: 'top 75%', end: 'top 15%', scrub: 0.8 });
+      tmbMarks.forEach((m) => assemble(m, { trigger: m.parentNode, start: 'top 85%', end: 'center 55%', scrub: 0.8 }));
+    }
+
+    /* ---- every page: text rises in, photographs open, companion marks draw themselves ---- */
+    if (!rm) {
+      $$('[data-reveal]').forEach((el) => gsap.from(el, { y: 36, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+      $$('[data-reveal-img]').forEach((el) => {
+        gsap.fromTo(el, { clipPath: 'inset(14% 10% 14% 10%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 45%', scrub: 0.8 } });
+        const img = $('img', el);
+        if (img) gsap.fromTo(img, { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+      $$('.shot').forEach((el) => gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+      pageMarks.forEach((svg) => {
+        const P = svg.parts;
+        gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 85%', end: 'center 50%', scrub: 0.8 } })
+          .fromTo(P.guides.filter((g) => g.getAttribute('pathLength')), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.04, duration: 0.5 }, 0)
+          .fromTo(P.hairs, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.1 }, 0.2)
+          .fromTo(P.ribs.flat(), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, stagger: 0.05 }, 0.4)
+          .fromTo([...P.patches, ...P.shines], { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.1);
+      });
+    }
+
+    /* ---- home: selected projects travel sideways while the section holds (touch keeps a native swipe) ---- */
+    const strip = $('#projectsTrack');
+    if (strip && !rm && !mob) {
+      const dist = () => Math.max(0, strip.scrollWidth - strip.clientWidth);
+      gsap.to(strip, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#projects', pin: '.projects__pin', start: 'top top', end: () => `+=${dist()}`, scrub: 0.6, invalidateOnRefresh: true } });
     }
 
     ScrollTrigger.sort();
@@ -612,10 +753,11 @@
     { attr: { gradientTransform: `translate(${-svg.parts.sweep} 0)` } },
     { attr: { gradientTransform: `translate(${svg.parts.sweep} 0)` }, duration: dur, ease: 'power2.inOut', overwrite: true });
   if (!reduce) {
-    alive(trioMark, $('.trio__body'), '#trio');
-    alive(pathMark, $('#pathComplete'), '#paths');
+    if (trioMark) alive(trioMark, $('.trio__body'), '#trio');
+    if (pathMark) alive(pathMark, $('#pathComplete'), '#paths');
     alive(closeMark, $('.close'), '.close');
-    [...siteMarks, storyMark].forEach((svg) => {
+    tmbMarks.forEach((m) => alive(m, m.closest('section') || m.parentNode, m.parentNode));
+    [...siteMarks, storyMark, ...pageMarks].filter(Boolean).forEach((svg) => {
       const loopS = () => { sweep(2.8, svg); gsap.delayedCall(5 + Math.random() * 3, loopS); };
       ScrollTrigger.create({ trigger: svg.closest('section'), start: 'top 20%', once: true, onEnter: () => gsap.delayedCall(1.2, loopS) });
     });
@@ -632,8 +774,8 @@
   const paths = $$('.path');
   const openPath = (p) => paths.forEach((x) => x.classList.toggle('is-open', x === p));
   paths.forEach((p) => { p.addEventListener('pointerenter', () => openPath(p)); p.addEventListener('focus', () => openPath(p)); });
-  $('#paths').addEventListener('pointerleave', () => openPath($('#pathComplete')));
+  $('#paths')?.addEventListener('pointerleave', () => openPath($('#pathComplete')));
 
   /* ---------- go ---------- */
-  document.fonts.ready.then(() => { ScrollTrigger.refresh(); runIntro(); });
+  document.fonts.ready.then(() => { ScrollTrigger.refresh(); intro ? runIntro() : pageIn(); });
 })();
