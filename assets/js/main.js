@@ -466,8 +466,16 @@
       lenis ? lenis.scrollTo(el, { immediate: true, force: true, offset: -$('#nav').offsetHeight }) : el.scrollIntoView();
     }
     gsap.to(curtain, { yPercent: -100, duration: reduce ? 0 : 0.9, ease: 'expo.inOut', delay: 0.1, onComplete: () => gsap.set(curtain, { display: 'none' }) });
-    gsap.from('#nav', { opacity: 0, y: -10, duration: 1, delay: 0.5, clearProps: 'all' });
+    tabsIn(0.45);
     drawMark(navMark, 1.4, 0.4);
+  }
+  // the tabs drop into the bar one after another and settle, each with a slight swing
+  function tabsIn(delay = 0) {
+    if (reduce) return;
+    gsap.from('.nav__brand, .nav__links li, .nav__actions > *', {
+      y: -60, opacity: 0, rotation: (i) => (i % 2 ? 5 : -5), transformOrigin: '50% 0%',
+      duration: 1.1, stagger: 0.09, ease: 'back.out(2.4)', delay, clearProps: 'all',
+    });
   }
   const heroLines = $$('.hero__type .mask > span');
   function heroIn() {
@@ -476,8 +484,8 @@
     tl.from(heroLines, { yPercent: 110, duration: 1.4, stagger: 0.09 })
       .fromTo('#heroMedia', { opacity: 0 }, { opacity: 1, duration: 1.4 }, 0.35)
       .from('#heroImg', { scale: 1.6, duration: 2.2 }, 0.35)
-      .from('.hero__foot', { opacity: 0, y: 12, duration: 1 }, 0.8)
-      .from('#nav', { opacity: 0, y: -10, duration: 1, clearProps: 'all' }, 0.6);
+      .from('.hero__foot', { opacity: 0, y: 12, duration: 1 }, 0.8);
+    tabsIn(0.5);
     drawMark(navMark, 1.4, 0.5);
     return tl;
   }
