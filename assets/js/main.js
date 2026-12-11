@@ -355,7 +355,8 @@
   // smooth travel to a scroll position, with or without Lenis (touch scrolls natively)
   const glide = (y, duration) => {
     if (reduce) return window.scrollTo(0, y);
-    if (lenis) return lenis.scrollTo(y, { duration, force: true });
+    // Lenis clamps to the height it last measured — pinned chapters may have grown the page since
+    if (lenis) { lenis.resize(); return lenis.scrollTo(y, { duration, force: true }); }
     const o = { y: window.scrollY };
     gsap.to(o, { y, duration, ease: 'power2.inOut', overwrite: true, onUpdate: () => window.scrollTo(0, o.y) });
   };
@@ -368,6 +369,7 @@
   const scrollTo = (target) => {
     const el = typeof target === 'string' ? $(target) : target;
     if (!el) return;
+    lenis?.resize();
     const b = brandStop(el);
     if (b) {
       // from far away, jump to the chapter's start first so the opening is what plays
@@ -480,13 +482,23 @@
   // every page but a first home visit: the curtain lifts straight onto the page
   function pageIn() {
     document.body.classList.remove('is-loading');
-    if (location.hash.length > 1 && $(location.hash)) {
-      const el = $(location.hash), b = brandStop(el);
-      if (b) {
-        // land on the brand's first frame, then let its opening play once the curtain is up
-        lenis ? lenis.scrollTo(b.start, { immediate: true, force: true }) : window.scrollTo(0, b.start);
-        gsap.delayedCall(reduce ? 0 : 0.8, () => glide(b.settled, 2.8));
-      } else lenis ? lenis.scrollTo(el, { immediate: true, force: true, offset: -$('#nav').offsetHeight }) : el.scrollIntoView();
+    // a section to open on: ?to=id from our own links (no native jump to fight), or a plain #id
+    const to = new URLSearchParams(location.search).get('to') || location.hash.slice(1);
+    const el = to && document.getElementById(to);
+    if (el) {
+      history.replaceState(null, '', location.pathname + '#' + to);
+      const go = () => {
+        ScrollTrigger.refresh();
+        lenis?.resize();
+        const b = brandStop(el);
+        if (b) {
+          // land on the brand's first frame, then let its opening play
+          lenis ? lenis.scrollTo(b.start, { immediate: true, force: true }) : window.scrollTo(0, b.start);
+          gsap.delayedCall(reduce ? 0 : 0.6, () => glide(b.settled, 2.8));
+        } else lenis ? lenis.scrollTo(el, { immediate: true, force: true, offset: -$('#nav').offsetHeight }) : el.scrollIntoView();
+      };
+      // wait for the photos so the browser's own jump to #id (and late layout) can't cut the opening short
+      document.readyState === 'complete' ? go() : addEventListener('load', () => requestAnimationFrame(go), { once: true });
     }
     gsap.to(curtain, { yPercent: -100, duration: reduce ? 0 : 0.9, ease: 'expo.inOut', delay: 0.1, onComplete: () => gsap.set(curtain, { display: 'none' }) });
     tabsIn(0.45);
