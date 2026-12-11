@@ -201,9 +201,8 @@
     `<p class="story__chapter"><span class="story__logos">${c.logos.map((l) => `<span class="logo logo--${l}"></span>`).join('')}</span><b class="display">${c.name}</b></p>`).join('');
   $('#storyBeats').innerHTML = ST.beats.map((b, i) => {
     const c = ST.chapters[b.chapter];
-    const fig = b.mark
-      ? `<div class="story__fig story__fig--mark"><svg class="mark mark--story" id="storyMark" viewBox="-300 -300 600 600" aria-hidden="true"></svg>${['scaping', 'home', 'water'].map((k, r) => `<span class="story__logo logo logo--${k}" data-ring="${r}" aria-hidden="true"></span>`).join('')}</div>`
-      : b.images.length ? `<div class="story__fig story__fig--${b.images.length > 1 ? 'duo' : 'solo'}">${b.images.map((im, k) => `<figure class="story__shot"><img data-k="${i}-${k}"></figure>`).join('')}</div>` : '';
+    const imgs = b.images || [];
+    const fig = imgs.length ? `<div class="story__fig story__fig--${imgs.length > 1 ? 'duo' : 'solo'}">${imgs.map((im, k) => `<figure class="story__shot"><img data-k="${i}-${k}"></figure>`).join('')}</div>` : '';
     const body = [].concat(b.body).map((t) => `<p class="story__p">${t}</p>`).join('');
     return `<article class="story__beat${fig ? '' : ' story__beat--text'}"${i ? ' aria-hidden="true"' : ''}><div class="story__copy"><p class="mono story__chap">${c.name}</p><p class="mono story__k">${b.kicker || `(${String(i + 1).padStart(2, '0')})`}</p><h3 class="display story__h">${b.title}</h3><div class="story__body">${body}</div></div>${fig}</article>`;
   }).join('');
@@ -656,13 +655,19 @@
       const ring = (i) => $$(`.ring[data-ring="${i}"]`, storyMark);
       const logos = $$('.story__logo');
       let cur = -1, knot = null;
+      const RING_OF = { scaping: 0, home: 1, water: 2 };
       const setBeat = (i) => {
         if (i === cur) return;
         const B = ST.beats[i], ch = B ? B.chapter : -1;
         beats.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.classList.toggle('is-past', k < i); b.setAttribute('aria-hidden', k !== i); });
         chapters.forEach((c, k) => { c.classList.toggle('is-on', k === ch); c.classList.toggle('is-past', k < ch); });
         $('#storyNow').textContent = String(Math.max(i, 0) + 1).padStart(2, '0');
-        if (knot) B && B.mark ? knot.play() : knot.reverse();
+        // the mark draws itself when the story starts; each step then lights the ring(s) of its chapter
+        if (knot) i >= 0 ? knot.play() : knot.reverse();
+        const rings = B ? ST.chapters[ch].logos.map((l) => RING_OF[l]).filter((r) => r != null) : [];
+        focusRings(storyMark, rings.length && !B.mark ? rings : null);
+        logos.forEach((l) => l.classList.toggle('is-dim', rings.length > 0 && !B.mark && !rings.includes(+l.dataset.ring)));
+        storyMark.parentNode.classList.toggle('is-whole', !!(B && B.mark));
         cur = i;
       };
       setBeat(rm ? 0 : -1);

@@ -72,9 +72,10 @@
 
   function layout() {
     const W = innerWidth, H = innerHeight, mob = W <= 760;
-    const x = mob ? 26 : W * 0.52;
-    const ys = mob ? [0.62, 0.7, 0.78, 0.86].map((f) => f * H) : [0.24, 0.4, 0.56, 0.72].map((f) => f * H);
-    const start = [x, mob ? H * 0.54 : H * 0.08];
+    // phones: the line runs down the middle of the upper half; the chapter reads below it
+    const x = mob ? W * 0.5 : W * 0.52;
+    const ys = mob ? [0.2, 0.29, 0.38, 0.47].map((f) => f * H) : [0.24, 0.4, 0.56, 0.72].map((f) => f * H);
+    const start = [x, mob ? H * 0.1 : H * 0.08];
     const s = mob ? Math.min((W * 0.8) / LOGO.box[2], (H * 0.36) / LOGO.box[3]) : (H * 0.5) / LOGO.box[3];
     const o = mob ? [W * 0.5, H * 0.32] : [W * 0.5, H * 0.39];
     const toScreen = ([lx, ly]) => [o[0] + s * (lx - LOGO.c[0]), o[1] + s * (ly - LOGO.c[1])];
@@ -89,13 +90,13 @@
     const seg = [`M${f(L.start[0])} ${f(L.start[1])}`];
     let prev = L.start;
     L.ys.forEach((y, k) => {
-      const dx = (L.mob ? 8 : L.W * 0.028) * (k % 2 ? -1 : 1), dy = (y - prev[1]) * 0.5;
+      const dx = (L.mob ? L.W * 0.06 : L.W * 0.028) * (k % 2 ? -1 : 1), dy = (y - prev[1]) * 0.5;
       seg.push(`C${f(prev[0] + dx)} ${f(prev[1] + dy)} ${f(L.x - dx)} ${f(y - dy)} ${f(L.x)} ${f(y)}`);
       prev = [L.x, y];
     });
     // into the first crossing, arriving along the first ring's direction
     const p0 = L.toScreen(pAB), p1 = L.toScreen(ringPt(A, tA + 0.02)); const tg = [p1[0] - p0[0], p1[1] - p0[1]]; const tn = Math.hypot(...tg);
-    const k1 = L.mob ? L.H * 0.1 : L.H * 0.16, k2 = L.mob ? L.H * 0.16 : L.H * 0.22;
+    const k1 = L.mob ? L.H * 0.08 : L.H * 0.16, k2 = L.mob ? L.H * 0.14 : L.H * 0.22;
     seg.push(`C${f(prev[0])} ${f(prev[1] + k1)} ${f(p0[0] - (tg[0] / tn) * k2)} ${f(p0[1] - (tg[1] / tn) * k2)} ${f(p0[0])} ${f(p0[1])}`);
     // the three rings, crossing to the next at the shared points
     loops.forEach(([i, t0, t1]) => { const n = Math.ceil(((t1 - t0) / TAU) * 220); for (let k = 1; k <= n; k++) { const p = L.toScreen(ringPt(i, t0 + ((t1 - t0) * k) / n)); seg.push(`L${f(p[0])} ${f(p[1])}`); } });
