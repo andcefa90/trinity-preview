@@ -1108,3 +1108,13 @@ em.story__word { color: var(--gold-hi); }
   .start__grid .start__talk { position: static; }
   .form__group--paths .paths__row { height: auto; }
 }
+
+/* our story: long steps never reach the progress line (it sits under the mark), and type follows the screen height */
+@media (min-width: 1025px) {
+  .story__head { top: calc(var(--navh) + 3.5vh); }
+  .story__beat, .story__beat--text { top: calc(var(--navh) + 3.5vh + 6.8rem); }
+  .story__h, .story__beat--text .story__h { font-size: clamp(2rem, min(3.4vw, 6.2vh), 4rem); }
+  .story__p, .story__beat--text .story__p { font-size: clamp(.95rem, min(1.1vw, 1.9vh), 1.15rem); line-height: 1.6; }
+  .story__body, .story__beat--text .story__body { margin-top: 1.4rem; }
+  .story__progress { left: auto; right: var(--gutter); }
+}
