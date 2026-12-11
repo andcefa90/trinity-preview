@@ -270,7 +270,8 @@
   $$('[data-page-img]').forEach((img) => setImg(img, D.pages[img.dataset.pageImg].image, img.alt, { eager: true }));
 
   // Johan's journey: chapter photos, and headlines split into words for the reveal
-  $$('[data-jimg]').forEach((img) => setImg(img, img.dataset.jimg, img.alt));
+  // the film needs every frame ready before it is scrolled to
+  $$('[data-jimg]').forEach((img) => setImg(img, img.dataset.jimg, img.alt, { eager: true }));
   $$('[data-words]').forEach((h) => {
     h.setAttribute('aria-label', h.textContent);
     h.innerHTML = h.textContent.split(' ').map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}"><span>${w}</span></span>`).join(' ');
@@ -712,39 +713,6 @@
       }
     }
 
-    /* ---- Johan: a journey through his life ---- */
-    const J = $('#journey');
-    let journeyOff = null;
-    if (J) {
-      const chs = $$('.jch', J), marks = $$('.journey__mark', J), n = chs.length, stage = $('.journey__stage', J);
-      // a chapter's tone: cream deepening toward the espresso of the final chapter
-      const TONES = ['#F1E8D9', '#ECE4D3', '#EFE2CB', '#E8DBC6', '#1E140D'];
-      let cur = -1;
-      const setCh = (i) => {
-        if (i === cur) return; cur = i;
-        chs.forEach((c, k) => { c.classList.toggle('is-on', k === i); c.classList.toggle('is-past', k < i); c.classList.toggle('is-next', k === i + 1); });
-        marks.forEach((m, k) => { m.classList.toggle('is-lit', k <= i); m.classList.toggle('is-next', k === i + 1); m.toggleAttribute('aria-current', k === i); });
-        J.classList.toggle('is-final', i === n - 1);
-        gsap.to(stage, { backgroundColor: TONES[i], duration: 1, ease: 'power2.out', overwrite: 'auto' });
-        $('#journeyNow').textContent = String(i + 1).padStart(2, '0');
-      };
-      if (rm) chs.forEach((c) => c.classList.add('is-on'));
-      else if (!mob && innerWidth > 1024) {
-        // desktop: the stage holds under the bar while each scroll step turns the chapter
-        J.classList.add('is-staged');
-        setCh(0);
-        ScrollTrigger.create({
-          id: 'journey', trigger: stage, pin: true, start: () => `top ${$('#nav').offsetHeight}px`, end: `+=${n * 95}%`, invalidateOnRefresh: true,
-          onUpdate: (s) => { setCh(Math.min(n - 1, Math.floor(s.progress * n * 0.9999))); gsap.set('.journey__fill', { scaleY: s.progress }); },
-        });
-      } else {
-        // phones and tablets: the chapters follow one another; the line fills and each one lights as it is reached
-        gsap.fromTo('.journey__fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: stage, start: 'top 70%', end: 'bottom 70%', scrub: 0.4 } });
-        chs.forEach((c) => ScrollTrigger.create({ trigger: c, start: 'top 72%', onEnter: () => c.classList.add('is-on'), onLeaveBack: () => c.classList.remove('is-on') }));
-      }
-      journeyOff = () => { J.classList.remove('is-staged', 'is-final'); chs.forEach((c) => c.classList.remove('is-on', 'is-past', 'is-next')); gsap.set(stage, { clearProps: 'backgroundColor' }); };
-    }
-
     /* ---- 7 · Our services chooser: the four ways in rise like the worlds before them ---- */
     if (!rm && $('#paths')) {
       // entrance reveals play by themselves as soon as they are in view — only the storytelling scenes follow the scroll
@@ -790,7 +758,7 @@
     }
 
     ScrollTrigger.sort();
-    return () => { document.body.classList.remove('on-dark'); journeyOff?.(); };
+    return () => { document.body.classList.remove('on-dark'); };
   });
   atmosTriggers();
 
@@ -838,13 +806,6 @@
   const openPath = (p) => paths.forEach((x) => x.classList.toggle('is-open', x === p));
   paths.forEach((p) => { p.addEventListener('pointerenter', () => openPath(p)); p.addEventListener('focus', () => openPath(p)); });
   $('#paths')?.addEventListener('pointerleave', () => openPath($('#pathComplete')));
-
-  /* ---------- journey: a marker takes you to its chapter ---------- */
-  $$('.journey__mark').forEach((m) => m.addEventListener('click', () => {
-    const i = +m.dataset.to, st = ScrollTrigger.getById('journey'), chs = $$('#journey .jch');
-    const y = st ? st.start + (st.end - st.start) * ((i + 0.4) / chs.length) : chs[i].getBoundingClientRect().top + window.scrollY - $('#nav').offsetHeight - 20;
-    lenis ? lenis.scrollTo(y, { duration: 1.4 }) : window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-  }));
 
   /* ---------- go ---------- */
   document.fonts.ready.then(() => { ScrollTrigger.refresh(); intro ? runIntro() : pageIn(); });

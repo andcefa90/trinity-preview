@@ -17,13 +17,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
-  <link rel="stylesheet" href="../assets/css/main.css?v=1a33ddcf">
+  <link rel="stylesheet" href="../assets/css/main.css?v=6932c937">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Trinity Master Builders","slogan":"We build the way you live.","url":"https://trinitymasterbuilders.com/",
    "department":[{"@type":"HomeAndConstructionBusiness","name":"Cali Scaping"},{"@type":"HomeAndConstructionBusiness","name":"Cali Home Improvements"},{"@type":"HomeAndConstructionBusiness","name":"Cali WaterScapes"}]}
   </script>
 </head>
-<body class="is-loading on-dark" data-atmos="umber">
+<body class="is-loading on-dark" data-atmos="walnut">
   <a class="skip" href="#main">Skip to content</a>
 
   <!-- ░░ Shared SVG defs: the ring geometry + gold metal ░░ -->
@@ -96,107 +96,105 @@
   <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__label" id="cursorLabel"></span></div>
 
   <main id="main">
-    <!-- ░░ HEAD — Johan over a garden of his own, his portrait beside ░░ -->
-    <section class="phero phero--img phero--person" data-theme="dark" data-atmos="umber" data-chapter="Johan Restrepo">
-      <div class="phero__media" aria-hidden="true"><img alt="" data-page-img="johan-restrepo"></div>
-      <div class="phero__inner">
-        <p class="eyebrow mono" data-reveal>Trinity Master Builders</p>
-        <h1 class="display phero__title" data-reveal>Johan <em>Restrepo</em></h1>
-        <p class="person__role mono" data-reveal>Owner &amp; Principal Designer and Constructor at TMB</p>
-        <p class="person__quote" data-reveal>“Every project is my opportunity to honor what he taught me: to transform a space into something that truly changes how you live.”</p>
-      </div>
-      <figure class="person__portrait" data-reveal-img><img alt="Johan Restrepo receiving a CLCA landscape award" data-page-img="johan-portrait"></figure>
-    </section>
+    <!-- ░░ JOHAN RESTREPO — A JOURNEY THROUGH HIS LIFE
+         One pinned stage on desktop, choreographed by the scroll (forward and back): a grid of his work reorganizes, one
+         photograph takes the screen, an ink dissolve (WebGL) carries each chapter into the next, the three worlds close into
+         one and the Trinity mark appears. Phones and reduced motion get the same chapters as a vertical story.
+         Words are Johan's own (Trinity's story series); photographs are Trinity's. ░░ -->
+    <section class="jx" id="journey" data-theme="dark" data-atmos="walnut" data-chapter="Johan Restrepo">
+      <div class="jx__stage">
+        <div class="jx__grid" aria-hidden="true">
+          <figure class="jx__ph" data-g="0"><img alt="" data-jimg="assets/img/story/story-garden.jpg"></figure>
+          <figure class="jx__ph" data-g="1"><img alt="" data-jimg="assets/img/home-kitchen.jpg"></figure>
+          <figure class="jx__ph" data-g="2"><img alt="" data-jimg="assets/img/story/story-house.jpg"></figure>
+          <figure class="jx__ph jx__ph--hero" data-g="3"><img alt="" data-jimg="assets/img/story/story-founder.jpg"></figure>
+          <figure class="jx__ph" data-g="4"><img alt="" data-jimg="assets/img/story/story-award.jpg"></figure>
+          <figure class="jx__ph" data-g="5"><img alt="" data-jimg="assets/img/scaping.webp"></figure>
+          <figure class="jx__ph" data-g="6"><img alt="" data-jimg="assets/img/story/story-bath.jpg"></figure>
+        </div>
 
-    <!-- ░░ PHILOSOPHY · BACKGROUND · VISION ░░ -->
-    <section class="person-grid" data-theme="dark" data-atmos="umber" data-chapter="Johan Restrepo">
-      <article data-reveal>
-        <p class="mono person-grid__k">Leadership philosophy</p>
-        <p class="display person-grid__quote">Listen to the land. Work with intention. <em>Do things right.</em></p>
-        <p>Honest work and total pride in every detail — the standard Johan learned at his father’s side, and the one every Trinity division is held to.</p>
-      </article>
-      <article data-reveal>
-        <p class="mono person-grid__k">Professional background</p>
-        <div class="ph"><span class="mono">Placeholder</span>Career path, licenses and credentials, years in the trade — to be supplied by Trinity. Nothing here will be published until confirmed.</div>
-      </article>
-      <article data-reveal>
-        <p class="mono person-grid__k">Vision for Trinity</p>
-        <div class="ph"><span class="mono">Placeholder</span>Johan’s vision for Trinity Master Builders in his own words — to be supplied.</div>
-      </article>
-    </section>
+        <canvas class="jx__gl" aria-hidden="true"></canvas>
 
-    <!-- ░░ A JOURNEY THROUGH HIS LIFE — desktop: a pinned stage that changes chapter with the scroll;
-         phones: the same chapters one after another. Words are Johan's own (Trinity's story series). ░░ -->
-    <section class="journey" id="journey" data-theme="light" data-atmos="bone" data-chapter="Johan Restrepo">
-      <header class="journey__intro">
-        <p class="eyebrow mono" data-reveal>A journey through his life</p>
-        <h2 class="display journey__headline" data-reveal>Family, values, craft — <em>and the vision behind Trinity.</em></h2>
-        <p class="mono journey__hint" data-reveal>Scroll to travel through five chapters <i aria-hidden="true">↓</i></p>
-      </header>
-      <div class="journey__stage">
-        <nav class="journey__rail" aria-label="Chapters">
-          <span class="journey__track" aria-hidden="true"><i class="journey__fill"></i></span>
-          <button class="journey__mark" type="button" data-to="0"><span class="mono">01</span><small>The beginning</small></button>
-          <button class="journey__mark" type="button" data-to="1"><span class="mono">02</span><small>Nature</small></button>
-          <button class="journey__mark" type="button" data-to="2"><span class="mono">03</span><small>The torch</small></button>
-          <button class="journey__mark" type="button" data-to="3"><span class="mono">04</span><small>The vision grows</small></button>
-          <button class="journey__mark" type="button" data-to="4"><span class="mono">05</span><small>Trinity</small></button>
+        <div class="jx__collage" aria-hidden="true">
+          <figure class="jx__cl" data-c="0"><img alt="" data-jimg="assets/img/story/story-award.jpg"></figure>
+          <figure class="jx__cl" data-c="1"><img alt="" data-jimg="assets/img/story/story-house.jpg"></figure>
+          <figure class="jx__cl" data-c="2"><img alt="" data-jimg="assets/img/story/story-stone.jpg"></figure>
+          <figure class="jx__cl" data-c="3"><img alt="" data-jimg="assets/img/story/story-garden.jpg"></figure>
+        </div>
+
+        <div class="jx__strip" aria-hidden="true">
+          <figure class="jx__sp"><img alt="" data-jimg="assets/img/story/story-kitchen-2.jpg"></figure>
+          <figure class="jx__sp"><img alt="" data-jimg="assets/img/story/story-bath.jpg"></figure>
+          <figure class="jx__sp"><img alt="" data-jimg="assets/img/story/story-kitchen.jpg"></figure>
+        </div>
+
+        <div class="jx__tri" aria-hidden="true">
+          <figure class="jx__tp" data-t="0"><img alt="" data-jimg="assets/img/hero.jpg"><figcaption><span class="logo logo--scaping"></span></figcaption></figure>
+          <figure class="jx__tp" data-t="1"><img alt="" data-jimg="assets/img/home-kitchen.jpg"><figcaption><span class="logo logo--home"></span></figcaption></figure>
+          <figure class="jx__tp jx__tp--soon" data-t="2"><figcaption><span class="logo logo--water"></span><em class="mono">Coming soon</em></figcaption></figure>
+        </div>
+        <div class="jx__mark" aria-hidden="true"></div>
+        <div class="jx__scrim" aria-hidden="true"></div>
+
+        <!-- the words: an opening, then one block per chapter -->
+        <header class="jx__open">
+          <p class="eyebrow mono">A journey through his life</p>
+          <h1 class="display jx__name" data-words>Johan Restrepo</h1>
+          <p class="mono jx__role">Owner &amp; Principal Designer and Constructor at TMB</p>
+          <p class="mono jx__cue"><span class="jx__cue-line" aria-hidden="true"></span>Scroll to begin</p>
+        </header>
+
+        <article class="jx__ch" data-ch="0">
+          <figure class="jx__m"><img alt="Johan Restrepo on the stone stairs of a newly built retaining wall" data-jimg="assets/img/story/story-founder.jpg"></figure>
+          <p class="mono jx__k">Chapter 01 · The beginning</p>
+          <h2 class="display jx__h" data-words>It started with my father.</h2>
+          <p class="jx__p">He was a jack-of-all-trades and <b>my greatest mentor.</b> Growing up at his side, I didn’t just learn how to build. <b>I learned</b> to listen to nature, work with intention, and show up with total pride in <b>everything I touched.</b></p>
+        </article>
+        <article class="jx__ch" data-ch="1">
+          <figure class="jx__m"><img alt="Cedar deck opening onto a stone-path garden with outdoor kitchen and fire pit" data-jimg="assets/img/scaping.webp"></figure>
+          <p class="mono jx__k">Chapter 02 · <span class="jx__year">2021 — Cali Scaping</span></p>
+          <h2 class="display jx__h" data-words>Working with nature, not against it.</h2>
+          <p class="jx__p"><b>He taught me</b> that outdoor spaces aren’t just dirt and stones; they are <b>where memories happen.</b> Long before launching <b>Cali Scaping in 2021,</b> the foundation was already laid in those quiet afternoon lessons about resourcefulness, care, and creative problem-solving.</p>
+        </article>
+        <article class="jx__ch" data-ch="2">
+          <figure class="jx__m"><img alt="Johan Restrepo receiving a CLCA landscape award" data-jimg="assets/img/story/story-award.jpg"></figure>
+          <p class="mono jx__k">Chapter 03 · Carrying the torch</p>
+          <h2 class="display jx__h" data-words>Carrying the torch every day.</h2>
+          <p class="jx__p">Those quiet lessons are the exact reason our work is recognized <b>with industry awards</b> — and even state recognition. <b>Behind every award</b> is the spirit of the man who taught me to do things right.</p>
+        </article>
+        <article class="jx__ch" data-ch="3">
+          <figure class="jx__m"><img alt="Remodeled kitchen with warm under-cabinet lighting" data-jimg="assets/img/home-kitchen.jpg"></figure>
+          <p class="mono jx__k">Chapter 04 · Expanding the vision</p>
+          <h2 class="display jx__h" data-words>One vision. New possibilities.</h2>
+          <p class="jx__p">Homeowners who trusted us with their landscapes began asking: <b>“Can you handle the inside of our home with this same level of care?”</b> We refused to rush — we earned our advanced contractor credentials first. Then <b>Cali Home Improvements</b> was born, alongside <b>Cali WaterScapes.</b></p>
+        </article>
+        <article class="jx__ch jx__ch--final" data-ch="4">
+          <p class="mono jx__k">Chapter 05 · Trinity Master Builders</p>
+          <h2 class="display jx__h" data-words>Three worlds. One vision.</h2>
+          <p class="jx__p">Today, Trinity Master Builders unites <b>three specialized divisions under a single standard of excellence.</b> Every space we transform is my way of honoring his memory — and saying thank you.</p>
+          <ul class="jx__brands">
+            <li><a href="../our-brands/?to=scaping"><span class="logo logo--scaping" aria-hidden="true"></span>Cali Scaping</a></li>
+            <li><a href="../our-brands/?to=home"><span class="logo logo--home" aria-hidden="true"></span>Cali Home</a></li>
+            <li><a href="../our-brands/?to=water"><span class="logo logo--water" aria-hidden="true"></span>Cali WaterScapes</a></li>
+          </ul>
+          <a class="btn btn--gold jx__cta" href="../our-brands/" data-cursor="Discover">Discover Trinity Master Builders <i aria-hidden="true">→</i></a>
+        </article>
+
+        <nav class="jx__hud" aria-label="Chapters">
+          <button type="button" data-to="0"><span class="mono">01</span><small>The beginning</small></button>
+          <button type="button" data-to="1"><span class="mono">02</span><small>Nature</small></button>
+          <button type="button" data-to="2"><span class="mono">03</span><small>The torch</small></button>
+          <button type="button" data-to="3"><span class="mono">04</span><small>The vision</small></button>
+          <button type="button" data-to="4"><span class="mono">05</span><small>Trinity</small></button>
+          <span class="jx__bar" aria-hidden="true"><i></i></span>
         </nav>
-
-        <div class="jch">
-          <figure class="jfig"><div class="ph ph--frame"><span class="mono">Photo to be supplied</span>Johan with his father — an authentic family photograph.</div></figure>
-          <div class="jtext">
-            <p class="mono jtext__k">Chapter 01 · The beginning</p>
-            <h3 class="display" data-words>It started with my father.</h3>
-            <p>He was a jack-of-all-trades and <b>my greatest mentor.</b> Growing up at his side, I didn’t just learn how to build. <b>I learned</b> to listen to nature, work with intention, and show up with total pride in <b>everything I touched.</b></p>
-          </div>
-        </div>
-        <div class="jch">
-          <figure class="jfig jfig--duo"><img alt="Drought-tolerant garden with a stepping-stone path and flowering lilac" data-jimg="assets/img/story/story-garden.jpg"><img alt="Cedar deck opening onto a stone-path garden" data-jimg="assets/img/scaping.webp"></figure>
-          <div class="jtext">
-            <p class="mono jtext__k">Chapter 02 · 2021 — Cali Scaping</p>
-            <h3 class="display" data-words>Working with nature, not against it.</h3>
-            <p><b>He taught me</b> that outdoor spaces aren’t just dirt and stones; they are <b>where memories happen.</b> Long before launching <b>Cali Scaping in 2021,</b> the foundation was already laid in those quiet afternoon lessons about <b>resourcefulness, care, and creative problem-solving.</b></p>
-          </div>
-        </div>
-        <div class="jch">
-          <figure class="jfig"><img alt="Johan Restrepo receiving a CLCA landscape award" data-jimg="assets/img/story/story-award.jpg"></figure>
-          <div class="jtext">
-            <p class="mono jtext__k">Chapter 03 · Carrying the torch</p>
-            <h3 class="display" data-words>Carrying the torch every day.</h3>
-            <p>Those quiet lessons are the exact reason our work is recognized <b>with industry awards.</b> Project by project, yard by yard, we earned our reputation — <b>and even state recognition</b> — by treating every property as if it were our own. <b>Behind every award</b> is the spirit of the man who taught me to do things right.</p>
-          </div>
-        </div>
-        <div class="jch">
-          <figure class="jfig jfig--duo"><img alt="Remodeled kitchen with warm under-cabinet lighting" data-jimg="assets/img/home-kitchen.jpg"><img alt="Remodeled bathroom with backlit vanity mirror" data-jimg="assets/img/story/story-bath.jpg"></figure>
-          <div class="jtext">
-            <p class="mono jtext__k">Chapter 04 · Expanding the vision</p>
-            <h3 class="display" data-words>One vision. New possibilities.</h3>
-            <p>Homeowners who trusted us with their landscapes began asking: <b>“Can you handle the inside of our home with this same level of care?”</b> We refused to rush — we earned our advanced contractor credentials first. Then <b>Cali Home Improvements</b> was born, alongside <b>Cali WaterScapes,</b> dedicated to bespoke water features.</p>
-          </div>
-        </div>
-        <div class="jch jch--final">
-          <figure class="jfig jfig--mark"><div class="journey__tmb" data-tmb aria-hidden="true"></div></figure>
-          <div class="jtext">
-            <p class="mono jtext__k">Chapter 05 · Trinity Master Builders</p>
-            <h3 class="display" data-words>Three worlds. One vision.</h3>
-            <p>Today, Trinity Master Builders unites <b>three specialized divisions under a single standard of excellence.</b> Every space we transform is my way of honoring his memory — and saying thank you.</p>
-            <ul class="jtext__brands">
-              <li><a href="../our-brands/?to=scaping"><span class="logo logo--scaping" aria-hidden="true"></span>Cali Scaping</a></li>
-              <li><a href="../our-brands/?to=home"><span class="logo logo--home" aria-hidden="true"></span>Cali Home</a></li>
-              <li><a href="../our-brands/?to=water"><span class="logo logo--water" aria-hidden="true"></span>Cali WaterScapes</a></li>
-            </ul>
-            <a class="btn btn--gold" href="../our-brands/" data-cursor="Discover">Discover Trinity Master Builders <i aria-hidden="true">→</i></a>
-          </div>
-        </div>
-        <p class="mono journey__progress" aria-hidden="true">Chapter <b id="journeyNow">01</b> / 05</p>
       </div>
     </section>
 
   </main>
 
   <!-- ░░ Close — the invitation, then the site index ░░ -->
-  <footer class="close" id="close" data-theme="light" data-atmos="bone" data-chapter="Trinity Master Builders">
+  <footer class="close close--base" id="close" data-theme="light" data-atmos="bone" data-chapter="Trinity Master Builders">
     <p class="eyebrow mono">Trinity Master Builders</p>
     <h2 class="close__title display">Let’s build something <em>remarkable.</em></h2>
     <a class="btn btn--dark" href="../start-a-project/" data-cursor="Begin">Start a project <i aria-hidden="true">→</i></a>
@@ -469,7 +467,8 @@ txZhjgAAAABJRU5ErkJggg=="/></g></g><g class="tmb-shines"><rect class="tmb-shine"
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="../assets/js/data.js?v=1a33ddcf"></script>
-  <script src="../assets/js/main.js?v=1a33ddcf"></script>
+  <script src="../assets/js/data.js?v=6932c937"></script>
+  <script src="../assets/js/main.js?v=6932c937"></script>
+  <script src="../assets/js/journey.js?v=6932c937"></script>
 </body>
 </html>
