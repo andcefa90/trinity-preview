@@ -877,3 +877,96 @@ em.story__word { color: var(--gold-hi); }
 /* the Trinity mark under the pointer: a warm glow instead of movement */
 .tmb { transition: filter .8s var(--ease); }
 .tmb.tmb.is-lit { filter: brightness(1.14) saturate(1.08) drop-shadow(0 0 26px rgba(232,211,162,.55)) drop-shadow(0 24px 40px rgba(74,44,23,.2)); }
+
+/* ==========================================================================
+   PAGE HEADS ON A PHOTOGRAPH · CREAM BELOW (client round, Dec 11)
+   ========================================================================== */
+/* each tab opens on its title over a photo of Trinity's work, close under the bar */
+.phero--img {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: min(72svh, 720px); display: flex; align-items: flex-end;
+  padding: calc(var(--navh) + 3rem) var(--gutter) 7vh;
+}
+.phero__media { position: absolute; inset: 0; z-index: -1; }
+.phero__media img { width: 100%; height: 100%; object-fit: cover; }
+.phero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,12,7,.35) 0%, rgba(18,12,7,.08) 38%, rgba(18,12,7,.72) 100%), linear-gradient(90deg, rgba(18,12,7,.5), transparent 62%); }
+.phero__inner { position: relative; max-width: 60rem; }
+.phero--img .phero__lead { color: rgba(241,232,217,.85); }
+.phero--img .eyebrow { margin-bottom: 1.4rem; }
+
+/* cream sections: the story continues on paper */
+.is-light { color: var(--ink); background: var(--bone); }
+.is-light .phero__lead, .is-light .teaser__p, .is-light .pillars p, .is-light .meaning__p, .is-light .words__list p,
+.is-light .card__intro, .is-light .timeline__copy p, .is-light.article__body { color: rgba(22,16,10,.7); }
+.is-light .pillars, .is-light .pillars li, .is-light .meaning__list, .is-light .meaning__list li { border-color: rgba(22,16,10,.12); }
+.is-light .phero__title em, .is-light .teaser__title em, .is-light .meaning__title em, .is-light .pillars b em, .is-light .timeline__title em,
+.is-light .pillars .mono, .is-light .card__meta span, .is-light .card__draft, .is-light .ph .mono { color: var(--gold-lo); }
+.is-light .eyebrow { opacity: .75; }
+.is-light .ph { border-color: rgba(110,82,48,.45); color: rgba(22,16,10,.7); }
+.is-light .card__draft { border-color: rgba(110,82,48,.45); }
+.is-light .card__media { background: #e4d9c6; }
+.is-light .card:hover .card__more, .is-light .link:hover { color: var(--gold-lo); }
+.is-light .chip { color: var(--ink); border-color: rgba(22,16,10,.22); }
+.is-light .chip:hover { border-color: var(--gold-lo); }
+.is-light .chip[aria-pressed="true"] { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+.is-light .trio-mini__card { border-color: rgba(22,16,10,.14); }
+.is-light .trio-mini__card:hover { border-color: var(--gold-lo); background: rgba(110,82,48,.05); }
+.is-light .trio-mini__card .logo { color: var(--ink); }
+.is-light .meaning__list .logo { color: var(--gold-lo); }
+.is-light .meaning__mark .tmb { filter: drop-shadow(0 30px 40px rgba(74,44,23,.2)); }
+.is-light .tag { color: var(--gold-lo); }
+.journal.is-light { padding-top: 10vh; }
+
+/* johan: name and role over the garden, his portrait beside */
+.phero--person { justify-content: space-between; gap: 5vw; }
+.person__role { color: var(--gold-hi); margin: 1.2rem 0 0; letter-spacing: .14em; line-height: 1.6; }
+.person__quote { font: 400 clamp(1.2rem, 1.6vw, 1.7rem)/1.35 var(--serif); max-width: 32ch; color: rgba(241,232,217,.9); margin: 2rem 0 0; }
+.phero--person .person__portrait { flex: none; align-self: flex-end; width: min(22vw, 280px); aspect-ratio: 4 / 5; max-height: none; margin: 0; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.person__portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+/* the journey timeline */
+.timeline { padding: 14vh var(--gutter); }
+.timeline__head { margin-bottom: 8vh; }
+.timeline__title { font-size: clamp(2rem, 3.8vw, 4.4rem); max-width: 18ch; }
+.timeline__body { position: relative; }
+.timeline__line { position: absolute; left: calc(13rem + 11px); top: 6px; bottom: 6px; width: 1px; background: rgba(22,16,10,.14); }
+.timeline__fill { display: block; width: 100%; height: 100%; background: var(--gold-lo); transform-origin: top; transform: scaleY(0); }
+.timeline__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9vh; }
+.timeline__item { position: relative; display: grid; grid-template-columns: 13rem 1fr; column-gap: 4.4rem; align-items: start; }
+.timeline__dot { position: absolute; left: 13rem; top: 2px; width: 23px; height: 23px; border-radius: 50%; border: 1px solid rgba(22,16,10,.3); background: var(--bone); transition: background .6s var(--ease), border-color .6s, box-shadow .6s; }
+.timeline__dot::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: rgba(22,16,10,.18); transition: background .6s; }
+.timeline__item.is-on .timeline__dot { border-color: var(--gold-lo); box-shadow: 0 0 0 6px rgba(184,146,90,.18); }
+.timeline__item.is-on .timeline__dot::after { background: var(--gold); }
+.timeline__when { margin: .2rem 0 0; color: var(--gold-lo); text-align: right; line-height: 1.5; }
+.timeline__copy h3 { font-size: clamp(1.7rem, 2.6vw, 3rem); margin: 0 0 1.2rem; }
+.timeline__copy p { margin: 0; max-width: 56ch; line-height: 1.65; font-size: clamp(1rem, 1.15vw, 1.15rem); }
+.timeline__copy b { color: var(--ink); font-weight: 500; }
+.timeline__item:not(.is-on) .timeline__copy h3 { opacity: .45; transition: opacity .6s; }
+.timeline__item.is-on .timeline__copy h3 { opacity: 1; transition: opacity .6s; }
+
+/* article: its photo behind the title, the text on cream */
+.article { padding: 0; }
+.article .article__head { max-width: none; }
+.article__meta { margin: 1.6rem 0 1rem; }
+.article__body.is-light { max-width: none; margin: 0; padding: 10vh max(var(--gutter), calc((100% - 68ch) / 2)); background: var(--bone); }
+
+/* start a project: photo head, then the form */
+.start { padding-top: 10vh; }
+
+/* home: three worlds sits right under the opening */
+.trio { padding-top: calc(var(--navh) + 1.6rem); }
+@media (min-width: 1025px) { .trio { padding-top: calc(var(--navh) + .8rem); } }
+
+@media (max-width: 1100px) {
+  .phero--person { flex-direction: column; align-items: flex-start; }
+  .phero--person .person__portrait { width: min(44vw, 220px); align-self: flex-start; }
+  .timeline__line { left: 11px; }
+  .timeline__item { grid-template-columns: 1fr; padding-left: 3.4rem; row-gap: .8rem; }
+  .timeline__dot { left: 0; }
+  .timeline__when { text-align: left; }
+}
+@media (max-width: 680px) {
+  .phero--img { min-height: 64svh; padding: calc(var(--navh) + 2rem) var(--gutter) 5vh; }
+  .timeline { padding: 10vh var(--gutter); }
+  .timeline__list { gap: 6vh; }
+}

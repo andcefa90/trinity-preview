@@ -266,6 +266,9 @@
   });
   $('#year').textContent = new Date().getFullYear();
 
+  // the photograph each page opens with
+  $$('[data-page-img]').forEach((img) => setImg(img, D.pages[img.dataset.pageImg].image, img.alt, { eager: true }));
+
   // Selected projects — the home strip shows them all, each services section its own division
   const DIV = { scaping: 'Cali Scaping', home: 'Cali Home Improvements', water: 'Cali WaterScapes' };
   const shot = (p, i) => `<figure class="shot" data-cursor="${DIV[p.division]}"><img data-shot="${D.projects.indexOf(p)}"><figcaption class="mono"><span>${String(i + 1).padStart(2, '0')}</span>${DIV[p.division]}</figcaption></figure>`;
@@ -726,6 +729,16 @@
         const img = $('img', el);
         if (img) gsap.fromTo(img, { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
+      // page heads: the photograph settles in as the page opens
+      $$('.phero--img .phero__media img').forEach((img) => gsap.fromTo(img, { scale: 1.16 }, { scale: 1, duration: 2.6, ease: 'power2.out', delay: 0.2 }));
+      // the journey: the line fills as you read and each step lights as it is reached
+      if ($('.timeline__list')) {
+        gsap.fromTo('.timeline__fill', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline__list', start: 'top 65%', end: 'bottom 65%', scrub: 0.4 } });
+        $$('.timeline__item').forEach((li) => {
+          ScrollTrigger.create({ trigger: li, start: 'top 65%', onEnter: () => li.classList.add('is-on'), onLeaveBack: () => li.classList.remove('is-on') });
+          gsap.from($$('.timeline__when, .timeline__copy', li), { y: 30, opacity: 0, duration: 1, stagger: 0.12, ease: 'expo.out', scrollTrigger: { trigger: li, start: 'top 80%' } });
+        });
+      }
       $$('.shot').forEach((el) => gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
       pageMarks.forEach((svg) => {
         const P = svg.parts;

@@ -47,6 +47,16 @@ window.TRINITY = {
     ],
   },
 
+  // The photograph each page opens with (Trinity's own projects) — replace as new photography arrives
+  pages: {
+    'johan-restrepo': { image: 'assets/img/scaping.webp' },
+    'johan-portrait': { image: 'assets/img/story/story-award.jpg' }, // from Trinity's Instagram until a portrait session
+    'our-brands': { image: 'assets/img/hero.jpg' },
+    'why-trinity': { image: 'assets/img/home-kitchen.jpg' },
+    'journal': { image: 'assets/img/scaping.webp' },
+    'start-a-project': { image: 'assets/img/hero.jpg' },
+  },
+
   // Selected projects — Trinity's own photography, newest first. `division` picks the label and the services page.
   // The story/* crops come from Trinity's Instagram until the original files arrive.
   projects: [
