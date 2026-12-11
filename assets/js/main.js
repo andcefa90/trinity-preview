@@ -479,7 +479,7 @@
      INTRO — "Trinity is being built in front of you"
      ========================================================================== */
   const intro = $('#intro');
-  let autoplay = null;
+  let storyIntro = null;
   // every page but a first home visit: the curtain lifts straight onto the page
   function pageIn() {
     document.body.classList.remove('is-loading');
@@ -500,10 +500,9 @@
       };
       // wait for the photos so the browser's own jump to #id (and late layout) can't cut the opening short
       document.readyState === 'complete' ? go() : addEventListener('load', () => requestAnimationFrame(go), { once: true });
-    } else if (autoplay && !reduce) {
-      // a page that opens with a scroll-drawn scene plays it by itself once the curtain is up
-      gsap.delayedCall(1.1, () => { if (window.scrollY < 40) glide(autoplay(), 3.4); });
     }
+    // a page that opens with a scene plays it by itself as the curtain lifts
+    if (storyIntro) gsap.delayedCall(0.5, storyIntro);
     gsap.to(curtain, { yPercent: -100, duration: reduce ? 0 : 0.9, ease: 'expo.inOut', delay: 0.1, onComplete: () => gsap.set(curtain, { display: 'none' }) });
     tabsIn(0.45);
     drawMark(navMark, 1.4, 0.4);
@@ -623,7 +622,7 @@
     if (!rm && trioMark) {
       const T = trioMark.parts;
       // the ribbons arrive one by one and lock into the knot, then each world's icon settles in its ring
-      gsap.timeline({ scrollTrigger: { trigger: '#trio', start: 'top 75%', end: 'center 55%', scrub: 0.8 } })
+      gsap.timeline({ scrollTrigger: { trigger: '#trio', start: 'top 70%' } })
         .fromTo(T.segs, { opacity: 0, scale: 0.6, rotation: (i) => (i % 2 ? -40 : 40), svgOrigin: '131 120' },
           { opacity: 1, scale: 1, rotation: 0, stagger: 0.12, duration: 0.5, ease: 'power3.out' })
         .fromTo(T.icons, { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, stagger: 0.1, duration: 0.3, ease: 'back.out(2)' }, '-=0.15')
@@ -690,65 +689,66 @@
         knot.to([...P.patches, ...P.shines], { opacity: 1, duration: 0.3 }, 1.9)
           .to([...P.guides, ...P.hairs], { opacity: 0.25, duration: 0.6 }, 2);
 
-        // overture, part 1 — as the section arrives the title rises letter by letter over a small window
-        const oval = (w, h) => `ellipse(${w}% ${h}% at 50% 50%)`, small = mob ? oval(30, 17) : oval(13, 20);
-        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#story', start: 'top 80%', end: 'top top', scrub: 0.6 } })
-          .fromTo('.story__media', { clipPath: oval(0, 0) }, { clipPath: small, duration: 0.8, ease: 'power2.out' }, 0.15)
-          .fromTo('.story__word .ch', { yPercent: 115, rotation: 6 }, { yPercent: 0, rotation: 0, stagger: 0.07, duration: 0.55, ease: 'power3.out' }, 0)
-          .fromTo('.story__tag', { opacity: 0, y: 20 }, { opacity: 0.75, y: 0, duration: 0.35 }, 0.6);
-
-        // overture, part 2 (pinned) — the window opens onto the founder, then the title parts like the hero's
-        const INTRO = 1.6, total = n * 1.1 + INTRO, f = INTRO / total;
-        const overture = gsap.timeline({ defaults: { ease: 'none' } })
-          .fromTo('.story__media', { clipPath: small }, { clipPath: () => (mob ? oval(62, 36) : oval(34, 46)), duration: f * 0.45, ease: 'power2.inOut', immediateRender: false }, 0)
-          .fromTo('.story__media img', { scale: 1.3 }, { scale: 1, duration: f * 0.5, immediateRender: false }, 0)
-          .to('.story__tag', { opacity: 0, y: -20, duration: f * 0.2 }, f * 0.48)
-          .to('.story__word:first-child', { x: () => -innerWidth * 0.55, opacity: 0, duration: f * 0.38, ease: 'power2.in' }, f * 0.55)
-          .to('.story__word:last-child', { x: () => innerWidth * 0.55, opacity: 0, duration: f * 0.38, ease: 'power2.in' }, f * 0.55)
-          .to('.story__media', { opacity: 0, scale: 1.08, duration: f * 0.33 }, f * 0.62)
-          .fromTo(['.story__head', '.story__progress'], { opacity: 0 }, { opacity: 1, duration: f * 0.14 }, f * 0.86)
-          .set({}, {}, 1);
-        // entering the page plays the overture on its own, up to the first step
-        autoplay = () => { const st = ScrollTrigger.getById('story'); return st && st.start + (st.end - st.start) * f * 1.06; };
+        // overture — plays by itself when the page opens (no scrolling needed): the title rises letter by letter over a
+        // window onto the founder, the window opens, the title parts and the first step arrives. The steps follow the scroll.
+        const oval = (w, h) => `ellipse(${w}% ${h}% at 50% 50%)`;
+        let ready = false;
+        const steps = (s) => {
+          if (!ready) return;
+          const t = s.progress * n;
+          setBeat(Math.min(n - 1, Math.floor(t * 0.9999)));
+          ticks.forEach((tk, k) => gsap.set(tk, { scaleX: gsap.utils.clamp(0, 1, t - k) }));
+        };
+        const overture = gsap.timeline({
+          paused: true, defaults: { ease: 'power3.out' },
+          onComplete: () => { ready = true; gsap.set('.story__intro', { display: 'none' }); steps(ScrollTrigger.getById('story')); },
+        })
+          .fromTo('.story__word .ch', { yPercent: 115, rotation: 6 }, { yPercent: 0, rotation: 0, stagger: 0.06, duration: 0.9 }, 0)
+          .fromTo('.story__media', { clipPath: oval(0, 0) }, { clipPath: mob ? oval(30, 17) : oval(13, 20), duration: 1, ease: 'power2.out' }, 0.2)
+          .fromTo('.story__tag', { opacity: 0, y: 20 }, { opacity: 0.75, y: 0, duration: 0.6 }, 0.8)
+          .to('.story__media', { clipPath: mob ? oval(62, 36) : oval(34, 46), duration: 1.3, ease: 'power2.inOut' }, 1.6)
+          .fromTo('.story__media img', { scale: 1.3 }, { scale: 1, duration: 1.6, ease: 'power2.out' }, 1.6)
+          .to('.story__tag', { opacity: 0, y: -20, duration: 0.5, ease: 'power2.in' }, 2.7)
+          .to('.story__word:first-child', { x: () => -innerWidth * 0.55, opacity: 0, duration: 0.9, ease: 'power2.in' }, 2.9)
+          .to('.story__word:last-child', { x: () => innerWidth * 0.55, opacity: 0, duration: 0.9, ease: 'power2.in' }, 2.9)
+          .to('.story__media', { opacity: 0, scale: 1.08, duration: 0.8, ease: 'power2.in' }, 3.1)
+          .fromTo(['.story__head', '.story__progress'], { opacity: 0 }, { opacity: 1, duration: 0.6 }, 3.6);
+        storyIntro = () => overture.play();
         ScrollTrigger.create({
-          id: 'story', trigger: '#story', pin: '.story__pin', start: 'top top', end: `+=${total * 100}%`, animation: overture, scrub: 0.6, invalidateOnRefresh: true,
-          onLeaveBack: () => setBeat(-1),
-          onUpdate: (s) => {
-            const t = ((s.progress - f) / (1 - f)) * n;
-            setBeat(t < 0 ? -1 : Math.min(n - 1, Math.floor(t * 0.9999)));
-            ticks.forEach((tk, k) => gsap.set(tk, { scaleX: gsap.utils.clamp(0, 1, t - k) }));
-          },
+          id: 'story', trigger: '#story', pin: '.story__pin', start: 'top top', end: `+=${n * 110}%`, invalidateOnRefresh: true,
+          onUpdate: steps,
         });
       }
     }
 
     /* ---- 7 · Our services chooser: the four ways in rise like the worlds before them ---- */
     if (!rm && $('#paths')) {
-      gsap.fromTo('.path', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', stagger: 0.1, ease: 'power3.out',
-        scrollTrigger: { trigger: '#paths', start: 'top 85%', end: 'top 35%', scrub: 0.8 } });
+      // entrance reveals play by themselves as soon as they are in view — only the storytelling scenes follow the scroll
+      gsap.fromTo('.path', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', stagger: 0.12, ease: 'expo.out',
+        duration: 1.3, scrollTrigger: { trigger: '#paths', start: 'top 92%' } });
       gsap.fromTo('.path__media img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#paths', start: 'top bottom', end: 'bottom top', scrub: true } });
     }
 
     /* ---- 8 · Vision · close ---- */
     if (!rm) {
       gsap.from('.close__title', { yPercent: 25, opacity: 0, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.close', start: 'top 70%' } });
-      if (pathMark) assemble(pathMark, { trigger: '#paths', start: 'top 80%', end: 'top 35%', scrub: 0.8 });
-      assemble(closeMark, { trigger: '.close', start: 'top 75%', end: 'top 15%', scrub: 0.8 });
-      tmbMarks.forEach((m) => assemble(m, { trigger: m.parentNode, start: 'top 85%', end: 'center 55%', scrub: 0.8 }));
+      if (pathMark) assemble(pathMark, { trigger: '#paths', start: 'top 92%' });
+      assemble(closeMark, { trigger: '.close', start: 'top 70%' });
+      tmbMarks.forEach((m) => assemble(m, { trigger: m.parentNode, start: 'top 88%' }));
     }
 
     /* ---- every page: text rises in, photographs open, companion marks draw themselves ---- */
     if (!rm) {
       $$('[data-reveal]').forEach((el) => gsap.from(el, { y: 36, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
       $$('[data-reveal-img]').forEach((el) => {
-        gsap.fromTo(el, { clipPath: 'inset(14% 10% 14% 10%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 45%', scrub: 0.8 } });
+        gsap.fromTo(el, { clipPath: 'inset(14% 10% 14% 10%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'expo.out', duration: 1.6, scrollTrigger: { trigger: el, start: 'top 92%' } });
         const img = $('img', el);
         if (img) gsap.fromTo(img, { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
       $$('.shot').forEach((el) => gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
       pageMarks.forEach((svg) => {
         const P = svg.parts;
-        gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 85%', end: 'center 50%', scrub: 0.8 } })
+        gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: svg, start: 'top 90%' } })
           .fromTo(P.guides.filter((g) => g.getAttribute('pathLength')), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.04, duration: 0.5 }, 0)
           .fromTo(P.hairs, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.1 }, 0.2)
           .fromTo(P.ribs.flat(), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, stagger: 0.05 }, 0.4)
@@ -771,7 +771,7 @@
   /* ---------- trio: the mark is alive — light, float, tilt ---------- */
   function assemble(svg, st) {
     const T = svg.parts;
-    gsap.timeline({ scrollTrigger: st })
+    gsap.timeline({ scrollTrigger: st, defaults: { duration: 0.8 } })
       .fromTo(T.segs, { opacity: 0, scale: 0.6, rotation: (i) => (i % 2 ? -40 : 40), svgOrigin: '131 120' },
         { opacity: 1, scale: 1, rotation: 0, stagger: 0.12, duration: 0.5, ease: 'power3.out' })
       .fromTo(T.icons, { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, stagger: 0.1, duration: 0.3, ease: 'back.out(2)' }, '-=0.15')
