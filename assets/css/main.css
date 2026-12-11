@@ -970,3 +970,102 @@ em.story__word { color: var(--gold-hi); }
   .timeline { padding: 10vh var(--gutter); }
   .timeline__list { gap: 6vh; }
 }
+
+/* ==========================================================================
+   JOHAN — A JOURNEY THROUGH HIS LIFE
+   phones / reduced motion: chapters one after another; desktop (.is-staged): one pinned stage, chapter by chapter
+   ========================================================================== */
+.journey { background: var(--bone); color: var(--ink); }
+.journey__intro { padding: 14vh var(--gutter) 7vh; }
+.journey__headline { font-size: clamp(2rem, 3.8vw, 4.4rem); max-width: 20ch; }
+.journey__headline em { color: var(--gold-lo); }
+.journey__hint { opacity: .6; margin: 2rem 0 0; }
+.journey__stage { position: relative; padding: 2vh var(--gutter) 14vh calc(var(--gutter) + 3.2rem); transition: color .8s var(--ease); }
+.journey__rail { position: absolute; left: var(--gutter); top: 0; bottom: 0; width: 23px; }
+.journey__track { position: absolute; left: 11px; top: 0; bottom: 0; width: 1px; background: rgba(22,16,10,.14); }
+.journey__fill { display: block; width: 100%; height: 100%; background: var(--gold); transform-origin: top; transform: scaleY(0); }
+.journey__mark { display: none; }
+.journey__progress { display: none; }
+
+.jch { position: relative; margin-bottom: 12vh; }
+.jfig { position: relative; margin: 0 0 1.8rem; aspect-ratio: 4 / 3; overflow: hidden; background: #e4d9c6; clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--ease); }
+.jfig img { width: 100%; height: 100%; object-fit: cover; scale: 1.15; transition: scale 1.8s var(--ease); }
+.jfig .ph { border-color: rgba(110,82,48,.45); color: rgba(22,16,10,.7); background: linear-gradient(160deg, rgba(110,82,48,.08), transparent 60%); }
+.jfig .ph .mono { color: var(--gold-lo); }
+.jfig--duo { display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; background: transparent; }
+.jfig--duo img:last-child { margin-top: 22%; height: 78%; }
+.jfig--mark { display: grid; place-items: center; background: transparent; aspect-ratio: auto; }
+.journey__tmb { width: min(100%, 420px); }
+.journey__tmb .tmb { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 50px rgba(0,0,0,.35)); }
+.jch.is-on .jfig { clip-path: inset(0 0 0 0); }
+.jch.is-on .jfig img { scale: 1; }
+
+.jtext__k { color: var(--gold-lo); margin: 0 0 1.2rem; }
+.jtext h3 { font-size: clamp(1.9rem, 3.2vw, 3.8rem); line-height: 1.02; margin: 0 0 1.4rem; max-width: 16ch; }
+.jtext p:not(.jtext__k) { margin: 0; max-width: 50ch; line-height: 1.65; font-size: clamp(1rem, 1.15vw, 1.15rem); color: rgba(22,16,10,.72); }
+.jtext b { color: var(--ink); font-weight: 500; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.w > span { display: inline-block; transform: translateY(108%); transition: transform 1s var(--ease); transition-delay: calc(var(--i) * 55ms + .1s); }
+.jch.is-on .w > span { transform: none; }
+.jtext > :not(h3) { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform 1s var(--ease); }
+.jch.is-on .jtext > :not(h3) { opacity: 1; transform: none; transition-delay: .4s; }
+.jtext__brands { list-style: none; margin: 2.2rem 0 2.4rem; padding: 0; display: flex; flex-wrap: wrap; gap: 1.6rem 2.6rem; }
+.jtext__brands a { display: grid; gap: .7rem; text-decoration: none; font-size: .95rem; opacity: .85; transition: opacity .3s; }
+.jtext__brands a:hover { opacity: 1; }
+.jtext__brands .logo { --h: 2.8rem; }
+
+/* desktop: the stage */
+.journey.is-staged .journey__stage {
+  height: calc(100svh - var(--navh)); padding: 6vh var(--gutter); overflow: hidden;
+  display: grid; grid-template-columns: 10rem minmax(0, 5fr) minmax(0, 6fr); column-gap: 4.5vw; align-items: center;
+}
+.journey.is-staged .jch { display: contents; }
+.journey.is-staged .jtext { grid-area: 1 / 2; position: relative; z-index: 1; }
+.journey.is-staged .jfig { grid-area: 1 / 3; height: min(64vh, 620px); aspect-ratio: auto; margin: 0; }
+.journey.is-staged .jfig--mark { height: auto; }
+.journey.is-staged .jch:not(.is-on) > * { visibility: hidden; transition-property: clip-path, visibility; transition-delay: 0s, 1.2s; }
+.journey.is-staged .jch:not(.is-on) .jtext { visibility: hidden; transition: visibility 0s 1s; }
+.journey.is-staged .jch.is-on > * { visibility: visible; }
+.journey.is-staged .jch.is-on .jfig { transition-delay: .2s; }
+.journey.is-staged .jch.is-past .jfig { clip-path: inset(0 0 100% 0); }
+.journey.is-staged .jch.is-past .w > span { transform: translateY(-108%); transition-delay: calc(var(--i) * 25ms); }
+.journey.is-staged .jch.is-past .jtext > :not(h3) { transform: translateY(-18px); transition-delay: 0s; }
+.journey.is-staged .journey__rail { position: relative; grid-area: 1 / 1; left: auto; width: auto; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 2vh 0; }
+.journey.is-staged .journey__track { top: 2vh; bottom: 2vh; }
+.journey.is-staged .journey__mark { display: flex; align-items: center; gap: 1rem; position: relative; z-index: 1; color: inherit; text-align: left; opacity: .45; transition: opacity .6s, color .6s; }
+.journey__mark::before { content: ''; flex: none; width: 23px; height: 23px; border-radius: 50%; border: 1px solid currentColor; background: var(--bone); box-sizing: border-box; transition: background .6s, border-color .6s, box-shadow .6s; }
+.journey__mark small { font: 400 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.journey__mark span { display: none; }
+.journey.is-staged .journey__mark:hover, .journey.is-staged .journey__mark.is-next { opacity: .75; }
+.journey.is-staged .journey__mark.is-lit { opacity: 1; color: var(--gold-lo); }
+.journey__mark.is-lit::before { background: var(--gold); border-color: var(--gold); }
+.journey__mark[aria-current]::before { box-shadow: 0 0 0 6px rgba(184,146,90,.22); }
+.journey.is-staged .journey__progress { display: block; position: absolute; right: var(--gutter); bottom: 4vh; margin: 0; opacity: .6; }
+.journey__progress b { font-weight: 400; color: var(--gold-lo); }
+
+/* the final chapter turns to espresso and gold */
+.journey.is-final .journey__stage { color: var(--bone); }
+.journey.is-final .jtext p:not(.jtext__k) { color: rgba(241,232,217,.78); }
+.journey.is-final .jtext b, .journey.is-final .jtext__k, .journey.is-final .journey__progress b { color: var(--gold-hi); }
+.journey.is-final .journey__mark.is-lit { color: var(--gold-hi); }
+.journey.is-final .journey__mark::before { background: #1E140D; }
+.journey.is-final .journey__mark.is-lit::before { background: var(--gold-hi); }
+.journey.is-final .journey__track { background: rgba(241,232,217,.18); }
+.jch--final .jtext__brands .logo { color: currentColor; }
+
+/* phones and reduced motion: everything readable in order */
+.rm .jfig, .rm .jch .jfig { clip-path: none; }
+.rm .jfig img { scale: 1; }
+.rm .w > span { transform: none; }
+.rm .jtext > :not(h3) { opacity: 1; transform: none; }
+@media (max-width: 1024px) {
+  .jfig { max-width: 720px; }
+  .jch--final { background: #1E140D; color: var(--bone); margin: 0 calc(-1 * var(--gutter)) 0 calc(-1 * (var(--gutter) + 3.2rem)); padding: 8vh var(--gutter) 8vh calc(var(--gutter) + 3.2rem); }
+  .jch--final .jtext p:not(.jtext__k) { color: rgba(241,232,217,.78); }
+  .jch--final .jtext b, .jch--final .jtext__k { color: var(--gold-hi); }
+  .journey__stage { padding-bottom: 0; }
+}
+@media (max-width: 680px) {
+  .journey__intro { padding: 10vh var(--gutter) 5vh; }
+  .jch { margin-bottom: 9vh; }
+}
