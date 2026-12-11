@@ -810,7 +810,11 @@
   const paths = $$('.path');
   const openPath = (p) => paths.forEach((x) => x.classList.toggle('is-open', x === p));
   paths.forEach((p) => { p.addEventListener('pointerenter', () => openPath(p)); p.addEventListener('focus', () => openPath(p)); });
-  $('#paths')?.addEventListener('pointerleave', () => openPath($('#pathComplete')));
+  // the chooser on Start a project is a form field: the chosen panel stays open
+  const chosen = () => $('#paths input:checked')?.closest('.path') || $('#pathComplete');
+  $('#paths')?.addEventListener('pointerleave', () => openPath(chosen()));
+  $('#paths')?.addEventListener('change', () => openPath(chosen()));
+  if ($('#paths input')) openPath(chosen());
 
   /* ---------- go ---------- */
   document.fonts.ready.then(() => { ScrollTrigger.refresh(); intro ? runIntro() : pageIn(); });
