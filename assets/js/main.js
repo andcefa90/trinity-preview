@@ -355,21 +355,21 @@
   const scrollTo = (target) => {
     const el = typeof target === 'string' ? $(target) : target;
     if (!el) return;
-    lenis ? lenis.scrollTo(el, { duration: 1.8 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    lenis ? lenis.scrollTo(el, { duration: 1.8, offset: -$('#nav').offsetHeight }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   };
 
   /* ==========================================================================
      NAV · MENU · CURSOR · LINKS
      ========================================================================== */
-  const menu = $('#menu'), menuBtn = $('#menuBtn'), menuFab = $('#menuFab');
+  const menu = $('#menu'), menuBtn = $('#menuBtn');
   $$('[data-nav]').forEach((a) => { if (a.dataset.nav === PAGE) a.setAttribute('aria-current', 'page'); });
   const setMenu = (open) => {
-    [menuBtn, menuFab].forEach((b) => b.setAttribute('aria-expanded', open));
+    menuBtn.setAttribute('aria-expanded', open);
     document.body.classList.toggle('menu-open', open);
     if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); lenis?.stop(); $('a', menu).focus({ preventScroll: true }); }
     else { menu.classList.remove('is-open'); lenis?.start(); setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 900); }
   };
-  [menuBtn, menuFab].forEach((b) => b.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true')));
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
 
   // between pages: the curtain falls, then the next page lifts it
   const curtain = $('#pt');
@@ -405,12 +405,6 @@
     leave(u.href);
   });
 
-  // the header belongs to the top of the page only: the first scroll hands over to the small menu button
-  const nav = $('#nav');
-  ScrollTrigger.create({
-    start: 0, end: 'max',
-    onUpdate: (s) => document.body.classList.toggle('is-scrolled', s.scroll() > 24),
-  });
 
   if (fine && !reduce) {
     const cur = $('#cursor'), label = $('#cursorLabel');
@@ -469,7 +463,7 @@
     document.body.classList.remove('is-loading');
     if (location.hash.length > 1 && $(location.hash)) {
       const el = $(location.hash);
-      lenis ? lenis.scrollTo(el, { immediate: true, force: true }) : el.scrollIntoView();
+      lenis ? lenis.scrollTo(el, { immediate: true, force: true, offset: -$('#nav').offsetHeight }) : el.scrollIntoView();
     }
     gsap.to(curtain, { yPercent: -100, duration: reduce ? 0 : 0.9, ease: 'expo.inOut', delay: 0.1, onComplete: () => gsap.set(curtain, { display: 'none' }) });
     gsap.from('#nav', { opacity: 0, y: -10, duration: 1, delay: 0.5, clearProps: 'all' });
