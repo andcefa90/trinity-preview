@@ -335,7 +335,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* overture — the title over a window onto the founder (opens, then parts) */
 .story__intro { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; }
 .story__media { position: absolute; inset: 0; clip-path: ellipse(13% 20% at 50% 50%); will-change: clip-path; }
-.story__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; filter: sepia(.5) saturate(.75) brightness(.55) contrast(1.05); }
+.story__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: saturate(.9) brightness(.62) contrast(1.05); }
 .story__media::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 20%, rgba(18,12,7,.7) 75%); }
 .story__lockup { position: relative; text-align: center; }
 .story__title { font-size: clamp(3.4rem, 9.6vw, 11rem); line-height: .8; display: flex; justify-content: center; gap: .16em; }

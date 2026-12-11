@@ -20,7 +20,7 @@ window.TRINITY = {
   // Our story — Trinity's own copy, one beat per scroll step.
   // `chapter` indexes story.chapters; body may use <b> for emphasis; the last beat closes on the Trinity mark.
   story: {
-    intro: { image: 'assets/img/story/story-founder.jpg', tagline: 'Behind every project we build' },
+    intro: { image: 'assets/img/story-open.jpg', tagline: 'Behind every project we build' }, // a Cali Scaping garden and deck
     chapters: [
       { logos: ['tmb'], name: 'Trinity Master Builders' },
       { logos: ['scaping'], name: 'Cali Scaping' },
