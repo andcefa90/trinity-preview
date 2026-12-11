@@ -479,6 +479,7 @@
      INTRO — "Trinity is being built in front of you"
      ========================================================================== */
   const intro = $('#intro');
+  let autoplay = null;
   // every page but a first home visit: the curtain lifts straight onto the page
   function pageIn() {
     document.body.classList.remove('is-loading');
@@ -499,6 +500,9 @@
       };
       // wait for the photos so the browser's own jump to #id (and late layout) can't cut the opening short
       document.readyState === 'complete' ? go() : addEventListener('load', () => requestAnimationFrame(go), { once: true });
+    } else if (autoplay && !reduce) {
+      // a page that opens with a scroll-drawn scene plays it by itself once the curtain is up
+      gsap.delayedCall(1.1, () => { if (window.scrollY < 40) glide(autoplay(), 3.4); });
     }
     gsap.to(curtain, { yPercent: -100, duration: reduce ? 0 : 0.9, ease: 'expo.inOut', delay: 0.1, onComplete: () => gsap.set(curtain, { display: 'none' }) });
     tabsIn(0.45);
@@ -704,8 +708,10 @@
           .to('.story__media', { opacity: 0, scale: 1.08, duration: f * 0.33 }, f * 0.62)
           .fromTo(['.story__head', '.story__progress'], { opacity: 0 }, { opacity: 1, duration: f * 0.14 }, f * 0.86)
           .set({}, {}, 1);
+        // entering the page plays the overture on its own, up to the first step
+        autoplay = () => { const st = ScrollTrigger.getById('story'); return st && st.start + (st.end - st.start) * f * 1.06; };
         ScrollTrigger.create({
-          trigger: '#story', pin: '.story__pin', start: 'top top', end: `+=${total * 100}%`, animation: overture, scrub: 0.6, invalidateOnRefresh: true,
+          id: 'story', trigger: '#story', pin: '.story__pin', start: 'top top', end: `+=${total * 100}%`, animation: overture, scrub: 0.6, invalidateOnRefresh: true,
           onLeaveBack: () => setBeat(-1),
           onUpdate: (s) => {
             const t = ((s.progress - f) / (1 - f)) * n;
