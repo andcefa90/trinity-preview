@@ -1132,3 +1132,10 @@ em.story__word { color: var(--gold-hi); }
   .jl.is-staged .jl__ph { display: flex; align-items: center; justify-content: flex-end; position: absolute; right: 0; left: auto; top: calc(var(--navh) - 52svh + 3svh); height: 34svh; margin: 0; width: 34vw; }
   .jl.is-staged .jl__ph img { max-height: 100%; }
 }
+
+/* complete transformation panel on tablets/phones: the mark above, the words below — never stacked on each other */
+@media (max-width: 1024px) {
+  .path--tmb { height: auto; min-height: 0; display: flex; flex-direction: column; }
+  .path--tmb .path__mark, .path--tmb:not(.is-open) .path__mark { position: relative; left: auto; top: auto; translate: none; width: min(52%, 30vh); margin: clamp(1.6rem, 6vw, 2.6rem) auto 0; }
+  .path--tmb .path__body { position: relative; padding-top: 1.4rem; }
+}
