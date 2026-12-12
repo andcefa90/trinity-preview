@@ -1139,3 +1139,6 @@ em.story__word { color: var(--gold-hi); }
   .path--tmb .path__mark, .path--tmb:not(.is-open) .path__mark { position: relative; left: auto; top: auto; translate: none; width: min(52%, 30vh); margin: clamp(1.6rem, 6vw, 2.6rem) auto 0; }
   .path--tmb .path__body { position: relative; padding-top: 1.4rem; }
 }
+@media (max-width: 760px) {
+  .jl.is-staged .jl__ph { left: calc(30vw - var(--gutter)); right: 0; width: auto; justify-content: center; height: 36svh; }
+}

@@ -72,8 +72,8 @@
 
   function layout() {
     const W = innerWidth, H = innerHeight, mob = W <= 760;
-    // phones: the line runs down the middle of the upper half; the chapter reads below it
-    const x = mob ? W * 0.5 : W * 0.52;
+    // phones: the line runs down the left of the upper half, the photo beside it; the chapter reads below
+    const x = mob ? W * 0.16 : W * 0.52;
     const ys = mob ? [0.2, 0.29, 0.38, 0.47].map((f) => f * H) : [0.24, 0.4, 0.56, 0.72].map((f) => f * H);
     const start = [x, mob ? H * 0.1 : H * 0.08];
     const s = mob ? Math.min((W * 0.8) / LOGO.box[2], (H * 0.36) / LOGO.box[3]) : (H * 0.5) / LOGO.box[3];
@@ -90,7 +90,7 @@
     const seg = [`M${f(L.start[0])} ${f(L.start[1])}`];
     let prev = L.start;
     L.ys.forEach((y, k) => {
-      const dx = (L.mob ? L.W * 0.06 : L.W * 0.028) * (k % 2 ? -1 : 1), dy = (y - prev[1]) * 0.5;
+      const dx = (L.mob ? L.W * 0.05 : L.W * 0.028) * (k % 2 ? -1 : 1), dy = (y - prev[1]) * 0.5;
       seg.push(`C${f(prev[0] + dx)} ${f(prev[1] + dy)} ${f(L.x - dx)} ${f(y - dy)} ${f(L.x)} ${f(y)}`);
       prev = [L.x, y];
     });
