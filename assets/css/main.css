@@ -911,7 +911,7 @@ em.story__word { color: var(--gold-hi); }
 .is-light .chip[aria-pressed="true"] { background: var(--ink); color: var(--bone); border-color: var(--ink); }
 .is-light .trio-mini__card { border-color: rgba(22,16,10,.14); }
 .is-light .trio-mini__card:hover { border-color: var(--gold-lo); background: rgba(110,82,48,.05); }
-.is-light .trio-mini__card .logo { color: var(--ink); }
+.is-light .trio-mini__card .logo { color: var(--umber); }
 .is-light .meaning__list .logo { color: var(--gold-lo); }
 .is-light .meaning__mark .tmb { filter: drop-shadow(0 30px 40px rgba(74,44,23,.2)); }
 .is-light .tag { color: var(--gold-lo); }
