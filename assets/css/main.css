@@ -1142,3 +1142,11 @@ em.story__word { color: var(--gold-hi); }
 @media (max-width: 760px) {
   .jl.is-staged .jl__ph { left: calc(30vw - var(--gutter)); right: 0; width: auto; justify-content: center; height: 36svh; }
 }
+
+/* hero (client note): "the ▢ way" rides up beside "We build" — one line, then "you live." (phones keep the stacked column) */
+@media (min-width: 681px) {
+  .hero__type { display: grid; grid-template-columns: auto 1fr; align-content: center; }
+  .hero__line--1 { grid-column: 1; grid-row: 1; }
+  .hero__line--2 { grid-column: 2; grid-row: 1; justify-content: flex-start; padding-left: .22em; }
+  .hero__line--3 { grid-column: 1 / -1; grid-row: 2; }
+}
