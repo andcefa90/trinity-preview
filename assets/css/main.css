@@ -1187,3 +1187,6 @@ em.story__word { color: var(--gold-hi); }
 .start__form .eyebrow { margin: 0 0 1.6rem; }
 .start__form iframe { width: 100%; border: 0; }
 @media (max-width: 1024px) { .start--jobber .start__grid { grid-template-columns: 1fr; gap: 0; } .start--jobber .start__talk { order: 2; margin-top: 3rem; } }
+
+/* home: the one slogan sits under "Landscape. Home. Pools." — set as a line of its own, not small print */
+.hero__over .hero__one { margin-top: 1.2rem; font: italic 400 clamp(1.5rem, 2.8vw, 3rem)/1.1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--gold-hi); }
