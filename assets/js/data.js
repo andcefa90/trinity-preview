@@ -52,7 +52,6 @@ window.TRINITY = {
     'johan-restrepo': { image: 'assets/img/scaping.webp' },
     'johan-portrait': { image: 'assets/img/story/story-award.jpg' }, // from Trinity's Instagram until a portrait session
     'our-brands': { image: 'assets/img/hero.jpg' },
-    'why-trinity': { image: 'assets/img/home-kitchen.jpg' },
     'journal': { image: 'assets/img/scaping.webp' },
     'start-a-project': { image: 'assets/img/hero.jpg' },
   },
@@ -125,3 +124,31 @@ window.TRINITY = {
     },
   },
 };
+
+// Our story and Why Trinity live in the journal now (client: fewer tabs, Why Trinity becomes a blog).
+// Both are Trinity's own copy; the story article is built from the story beats so the words stay in one place.
+// No dates are set: the client has not dated these pieces.
+TRINITY.journal.unshift(
+  { slug: 'our-story', published: true, category: 'Our story', image: 'assets/img/story-open.jpg',
+    title: 'Built from the ground up—literally.',
+    intro: 'What started as a passion for transforming outdoor spaces evolved into a full-service building group, shaped by our clients’ trust and backed by years of licensed craftsmanship.',
+    // the last beat's title was a second slogan; the site keeps one (One vision — one complete transformation)
+    body: TRINITY.story.beats.slice(1).flatMap((b) => [{ h: b.mark ? 'One team for the whole property' : b.title }, ...b.body]) },
+  { slug: 'why-trinity', published: true, category: 'Why Trinity', image: 'assets/img/home-kitchen.jpg',
+    title: 'Why Trinity',
+    intro: 'Today, Trinity Master Builders unites three specialized divisions under a single standard of excellence.',
+    body: [
+      { h: 'One team, three specialized divisions' },
+      'Landscape, home and water each have their own specialists—<b>Cali Scaping, Cali Home Improvements and Cali WaterScapes</b>—under one roof and one standard of excellence.',
+      { h: 'Licensed, not rushed' },
+      'When clients asked us to take their homes inside, the demand was there, but <b>we refused to rush.</b> Full structural remodeling demands specialized licensing, deeper technical mastery and proven field experience—so we earned our advanced contractor credentials first.',
+      { h: 'From the land to the last room' },
+      'Every great home starts with the land it sits on. We began outdoors and grew inward, so <b>one team can carry your property</b> from the backyard to full-home renovations, structural additions and custom interiors.',
+      { h: 'Precision, honesty, lasting beauty' },
+      'Our mission has been clear from the start: to bring <b>architectural precision, honest work and lasting beauty</b> to living spaces across the Bay Area.',
+      { h: 'A reputation earned yard by yard' },
+      'Project by project, yard by yard, we earned our reputation—<b>and even state recognition</b>—by treating every property as if it were our own.',
+      { h: 'The difference' },
+      'You aren’t just hiring a contractor—<b>you are partnering with a team that earned its place, license by license, project by project.</b>',
+    ] },
+);

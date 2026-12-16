@@ -1154,3 +1154,36 @@ em.story__word { color: var(--gold-hi); }
 /* johan: a clearly-marked slot for copy the client still owes */
 .jl__pending { display: inline-block; margin-left: .7rem; padding: .3em .6em; border: 1px dashed currentColor; font-size: .62rem; letter-spacing: .16em; vertical-align: middle; opacity: .85; }
 .jl__p--pending { font-style: italic; color: rgba(241,232,217,.55); }
+
+/* ░░ johan — the years under the journey: big years filled with Trinity's photos, each opens our story ░░ */
+.years { padding: 14vh var(--gutter) 12vh; }
+.years__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 6vh; }
+.years__head .eyebrow { width: 100%; margin: 0; }
+.years__title { font-size: clamp(2.2rem, 4vw, 4.4rem); margin: 0; }
+.years__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(74,44,23,.18); }
+.year { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: 2rem 4vw; padding: 3.2vh 0; border-bottom: 1px solid rgba(74,44,23,.18); color: var(--ink); text-decoration: none; }
+.year__n { font: 600 clamp(5rem, 13vw, 13rem)/.86 var(--sans, 'Inter Tight', sans-serif); letter-spacing: -.05em; color: transparent; background-color: var(--umber); background-size: cover; background-position: center; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; filter: saturate(.9) contrast(1.05); transition: filter .6s var(--ease); }
+.year:hover .year__n, .year:focus-visible .year__n { filter: saturate(1.15) contrast(1.1); }
+.year__info { display: flex; flex-direction: column; gap: .7rem; max-width: 40ch; }
+.year__k { color: var(--gold-lo); }
+.year__pending { align-self: flex-start; padding: .3em .6em; border: 1px dashed currentColor; color: var(--gold-lo); font-size: .62rem; letter-spacing: .16em; }
+.year__t { font: 400 clamp(1.05rem, 1.4vw, 1.35rem)/1.4 var(--serif); }
+.year__more { color: var(--umber); opacity: .7; transition: opacity .4s; }
+.year:hover .year__more { opacity: 1; }
+@media (max-width: 680px) {
+  .year { grid-template-columns: 1fr; gap: .8rem; padding: 2.6vh 0; }
+  .year__n { font-size: 26vw; }
+}
+
+/* journal articles: section heads inside the body */
+.article__body h2 { font-size: clamp(1.6rem, 2.4vw, 2.4rem); line-height: 1.1; margin: 2.6rem 0 1rem; }
+.article__body h2:first-child { margin-top: 0; }
+
+/* start a project — the Jobber request on the site's cream, not the dark coffee */
+.start--jobber { padding-top: 10vh; padding-bottom: 14vh; }
+.start--jobber .start__grid { margin-top: 0; }
+.start--jobber .start__talk { margin-top: 2.6rem; color: var(--ink); }
+.start--jobber .start__talk a { color: var(--gold-lo); }
+.start__form .eyebrow { margin: 0 0 1.6rem; }
+.start__form iframe { width: 100%; border: 0; }
+@media (max-width: 1024px) { .start--jobber .start__grid { grid-template-columns: 1fr; gap: 0; } .start--jobber .start__talk { order: 2; margin-top: 3rem; } }

@@ -252,10 +252,7 @@
   // Start a project — each business line goes to its own site; the whole property goes to Trinity by email
   $$('[data-path]').forEach((a) => {
     const key = a.dataset.path;
-    if (key === 'complete') {
-      a.href = `mailto:${D.settings.email}?subject=${encodeURIComponent('Complete transformation — project request')}&body=${encodeURIComponent('Hi Trinity team,\n\nI would like to talk about a complete transformation of my property.\n\nLocation:\nWhat I have in mind:\n\nThank you,\n')}`;
-      return;
-    }
+    if (key === 'complete') { a.href = `${ROOT}start-a-project/`; return; }
     const S = D.services[key], live = S.status === 'active' && S.url;
     const c = key === 'water' ? S.copy[waterLive ? 'active' : 'coming_soon'] : S.copy;
     $('[data-path-slogan]', a).textContent = c.title;
@@ -293,7 +290,7 @@
   const articleUrl = (a) => `${ROOT}journal/article/?a=${a.slug}`;
   const card = (a) => `<a class="card" href="${articleUrl(a)}" data-category="${a.category}" data-cursor="Read">
       <figure class="card__media"><img data-card="${a.slug}"></figure>
-      <p class="mono card__meta"><span>${a.category}</span><time datetime="${a.date}">${fmtDate(a.date)}</time></p>
+      <p class="mono card__meta"><span>${a.category}</span>${a.date ? `<time datetime="${a.date}">${fmtDate(a.date)}</time>` : ''}</p>
       ${a.published ? '' : '<p class="mono card__draft">Sample · unpublished</p>'}
       <h3 class="display card__title">${a.title}</h3>
       <p class="card__intro">${a.intro}</p>
@@ -322,10 +319,12 @@
     const a = D.journal.find((x) => x.slug === current) || D.journal[0];
     document.title = `${a.title} — Trinity Master Builders`;
     $('[data-a="category"]', article).textContent = a.category;
-    const t = $('[data-a="date"]', article); t.textContent = fmtDate(a.date); t.setAttribute('datetime', a.date);
+    const t = $('[data-a="date"]', article);
+    if (a.date) { t.textContent = fmtDate(a.date); t.setAttribute('datetime', a.date); } else t.previousSibling.remove(), t.remove();
     $('[data-a="title"]', article).textContent = a.title;
+    document.title = `${a.title} — Trinity Master Builders`;
     $('[data-a="intro"]', article).textContent = a.intro;
-    $('[data-a="body"]', article).innerHTML = (a.published ? '' : '<p class="ph"><span class="mono">Sample · unpublished</span>This entry shows the article layout. It is not a real article.</p>') + a.body.map((x) => `<p>${x}</p>`).join('');
+    $('[data-a="body"]', article).innerHTML = (a.published ? '' : '<p class="ph"><span class="mono">Sample · unpublished</span>This entry shows the article layout. It is not a real article.</p>') + a.body.map((x) => (x.h ? `<h2 class="display">${x.h}</h2>` : `<p>${x}</p>`)).join('');
     setImg($('[data-a-img]', article), a.image, '', { eager: true });
   }
 
