@@ -49,7 +49,7 @@ window.TRINITY = {
 
   // The photograph each page opens with (Trinity's own projects) — replace as new photography arrives
   pages: {
-    'johan-restrepo': { image: 'assets/img/scaping.webp' },
+    'our-story': { image: 'assets/img/scaping.webp' },
     'johan-portrait': { image: 'assets/img/story/story-award.jpg' }, // from Trinity's Instagram until a portrait session
     'our-brands': { image: 'assets/img/hero.jpg' },
     'journal': { image: 'assets/img/scaping.webp' },

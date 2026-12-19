@@ -139,10 +139,11 @@
       .fromTo($('.jl__num', el), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, at)
       .fromTo($('.jl__k', el), { x: -30, opacity: 0, letterSpacing: '.4em' }, { x: 0, opacity: 1, letterSpacing: '.12em', duration: 0.5, ease: 'power3.out' }, at + 0.05)
       .fromTo(words(el), { yPercent: 115, x: 24 }, { yPercent: 0, x: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out' }, at + 0.1)
+      .fromTo($('.jl__yr', el), { opacity: 0 }, { opacity: 1, duration: 0.4 }, at + 0.1)
       .fromTo($$('.jl__p, .jl__ph', el), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.12, ease: 'power2.out' }, at + 0.35);
     const textOut = (el, at) => tl
       .to(words(el), { yPercent: -115, duration: 0.35, stagger: 0.025, ease: 'power2.in' }, at)
-      .to($$('.jl__num, .jl__k, .jl__p, .jl__ph', el), { y: -20, opacity: 0, duration: 0.35, ease: 'power2.in' }, at)
+      .to($$('.jl__num, .jl__k, .jl__yr, .jl__p, .jl__ph', el), { y: -20, opacity: 0, duration: 0.35, ease: 'power2.in' }, at)
       .set(el, { autoAlpha: 0 }, at + 0.45);
     const lightNode = (k, at) => tl
       .to($('.jl__dot', nodes[k]), { attr: { r: 6 }, duration: 0.3, ease: 'back.out(3)' }, at)
@@ -151,7 +152,7 @@
 
     // opening: the title leaves as the line sets out
     tl.to(words($('.jl__open')), { yPercent: -115, duration: 0.45, stagger: 0.04, ease: 'power2.in' }, 0.2)
-      .to($$('.jl__open .eyebrow, .jl__role, .jl__cue'), { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 0.2);
+      .to($$('.jl__open .eyebrow, .jl__sub, .jl__role, .jl__intro, .jl__cue'), { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 0.2);
     // four milestones, one line
     T.forEach((t, k) => {
       tl.to(D, { drawn: G.nodeLen[k], duration: 1.2, ease: 'power1.inOut' }, t - 1.2);
@@ -172,8 +173,8 @@
     const end = $('.jl__end');
     tl.set(end, { autoAlpha: 1 }, 12.9)
       .fromTo($('.jl__k', end), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 12.9)
-      .fromTo(words($('.jl__lead', end)), { yPercent: 115 }, { yPercent: 0, duration: 0.5, stagger: 0.04, ease: 'power3.out' }, 13)
-      .fromTo($$('.jl__final > *', end), { yPercent: 60, opacity: 0, letterSpacing: '.08em' }, { yPercent: 0, opacity: 1, letterSpacing: '0em', duration: 0.6, stagger: 0.15, ease: 'power3.out' }, 13.3)
+      .fromTo($$('.jl__final > *', end), { yPercent: 60, opacity: 0, letterSpacing: '.08em' }, { yPercent: 0, opacity: 1, letterSpacing: '0em', duration: 0.6, stagger: 0.15, ease: 'power3.out' }, 13)
+      .fromTo(words($('.jl__lead', end)), { yPercent: 115 }, { yPercent: 0, duration: 0.5, stagger: 0.02, ease: 'power3.out' }, 13.3)
       .fromTo($$('.jl__brand, .jl__cta', end), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 }, 13.7)
       .to({}, { duration: 1 }, 14.1);
     paint();
@@ -197,7 +198,7 @@
       lastW = innerWidth;
       const p = st ? st.progress : 0;
       st?.kill(true); tl?.kill(); cur = -1;
-      gsap.set([...chs, '.jl__end', logoBox, ...$$('.w > span'), ...$$('.jl__num, .jl__k, .jl__p, .jl__ph, .jl__open *')], { clearProps: 'all' });
+      gsap.set([...chs, '.jl__end', logoBox, ...$$('.w > span'), ...$$('.jl__num, .jl__k, .jl__yr, .jl__p, .jl__ph, .jl__open *')], { clearProps: 'all' });
       run(); ScrollTrigger.refresh();
       window.scrollTo(0, st.start + (st.end - st.start) * p);
     }, 250);

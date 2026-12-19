@@ -514,7 +514,7 @@ em.story__word { color: var(--gold-hi); }
   .hero__line--3 { padding-left: 0; justify-content: flex-end; }
   .hero__window { width: .9em; height: .7em; }
   .hero__over { bottom: 16vh; }
-  .hero__foot p:first-child { display: none; }
+  /* (the scroll cue is the only foot line now) */
 
   .trio { padding-top: 16vh; }
   .trio__list a { grid-template-columns: 2.6rem 1fr auto; padding: 1.6rem 0; }
@@ -1190,3 +1190,44 @@ em.story__word { color: var(--gold-hi); }
 
 /* home: the one slogan sits under "Landscape. Home. Pools." — set as a line of its own, not small print */
 .hero__over .hero__one { margin-top: 1.2rem; font: italic 400 clamp(1.5rem, 2.8vw, 3rem)/1.1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--gold-hi); }
+
+/* ░░ client round (Dec 19) ░░ */
+.hero__foot { justify-content: flex-end; }
+
+/* our story: Johan's name is the headline; the journey line sits under it */
+.jl__title { font-size: clamp(3rem, 6.4vw, 7rem); max-width: none; white-space: nowrap; }
+.jl__sub { font-size: clamp(1.5rem, 2.4vw, 2.6rem); line-height: 1.05; margin: .9rem 0 0; color: var(--gold-hi); font-style: italic; }
+.jl__open .jl__role { margin-top: 1.2rem; }
+.jl__intro { margin: 1.2rem 0 0; max-width: 46ch; line-height: 1.6; font-size: clamp(.95rem, 1.05vw, 1.08rem); color: rgba(241,232,217,.76); }
+.jl__intro b { color: var(--bone); font-weight: 500; }
+.jl__open .jl__cue { margin-top: 1.8rem; }
+.jl__yr { color: rgba(241,232,217,.6); margin: -.5rem 0 1.1rem; }
+.jl__lead { font-size: clamp(1.02rem, 1.25vw, 1.25rem); line-height: 1.5; max-width: 52ch; margin: 1.1rem auto 0; }
+.jl__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 2.4rem; margin: 1.4rem 0 0; }
+.jl__ctas .jl__cta { margin: 0; }
+@media (max-width: 760px) {
+  .jl__title { font-size: clamp(2.6rem, 12vw, 3.4rem); }
+  .jl__sub { font-size: 1.35rem; }
+  .jl__intro { font-size: .92rem; margin-left: auto; margin-right: auto; }
+  .jl.is-staged .jl__open { top: 30%; }
+}
+
+/* home: the chooser closes the page on cream; Trinity's panel is the narrower, light one so the three worlds read larger */
+.paths--home .paths__title em, .paths--home .paths__talk a { color: var(--gold-lo); }
+.paths--home .path.is-open { flex-grow: 2.2; }
+.paths--home .path--tmb { flex-grow: .9; background: radial-gradient(ellipse at 50% 35%, #fbf6ec, #eadcc4 75%); color: var(--ink); }
+.paths--home .path--tmb.is-open { flex-grow: 1.35; }
+.paths--home .path--tmb .path__name em { color: var(--gold-lo); }
+.paths--home .path--tmb .path__k, .paths--home .path--tmb .path__slogan { color: var(--gold-lo); }
+.paths--home .path--tmb .path__grid { background-image: linear-gradient(rgba(110,82,48,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(110,82,48,.1) 1px, transparent 1px); }
+.paths--home .path--tmb .path__mark .tmb { filter: drop-shadow(0 18px 28px rgba(74,44,23,.28)); }
+.paths--home .path__media img { filter: saturate(1) brightness(.84); }
+.paths--home .path.is-open .path__media img { filter: saturate(1.05) brightness(.95); }
+.paths--home .path__media::after { background: linear-gradient(to top, rgba(14,9,5,.82) 0%, rgba(14,9,5,.12) 45%, rgba(14,9,5,0)); }
+
+/* the closing invitation (Our brands, Journal): over one of Trinity's own gardens, until the drone photo arrives */
+.close:not(.close--base) { background: linear-gradient(90deg, rgba(22,16,10,.86) 0%, rgba(22,16,10,.6) 50%, rgba(22,16,10,.4) 100%), linear-gradient(to bottom, rgba(22,16,10,0) 55%, rgba(22,16,10,.9) 82%), url(../img/story-open.jpg) center 40% / cover no-repeat, var(--ink); color: var(--bone); }
+.close:not(.close--base) .close__title em { color: var(--gold-hi); }
+.close:not(.close--base) .btn--dark { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+.close:not(.close--base) .close__base { border-top-color: rgba(241,232,217,.18); }
+.close:not(.close--base) .close__mark { filter: drop-shadow(0 30px 50px rgba(0,0,0,.5)); }
