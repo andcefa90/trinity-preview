@@ -136,7 +136,7 @@
     tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate() { paint(); setCh(tl.time()); } });
     const textIn = (el, at) => tl
       .set(el, { autoAlpha: 1 }, at)
-      .fromTo($('.jl__num', el), { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, at)
+      .fromTo($('.jl__num', el), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, at)
       .fromTo($('.jl__k', el), { x: -30, opacity: 0, letterSpacing: '.4em' }, { x: 0, opacity: 1, letterSpacing: '.12em', duration: 0.5, ease: 'power3.out' }, at + 0.05)
       .fromTo(words(el), { yPercent: 115, x: 24 }, { yPercent: 0, x: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out' }, at + 0.1)
       .fromTo($('.jl__yr', el), { opacity: 0 }, { opacity: 1, duration: 0.4 }, at + 0.1)

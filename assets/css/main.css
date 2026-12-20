@@ -1242,3 +1242,27 @@ em.story__word { color: var(--gold-hi); }
 .close:not(.close--base) .close__mark { width: min(100%, 340px, 42vh); }
 .close:not(.close--base) .tmb-icon path, .jl.is-staged .jl__logo .tmb-icon path { fill: #fff; }
 @media (max-width: 1024px) { .close:not(.close--base) .close__mark { width: min(56vw, 260px); } }
+
+/* ░░ phone audit (Dec 20) ░░ */
+@media (max-width: 680px) {
+  /* "the ▢ way" rides beside "We build" on phones too, as the client asked; the size follows the screen so the line always fits */
+  .hero__type { display: grid; grid-template-columns: auto 1fr; align-content: center; font-size: 12.6vw; }
+  .hero__line--1 { grid-column: 1; grid-row: 1; }
+  .hero__line--2 { grid-column: 2; grid-row: 1; justify-content: flex-start; padding-left: .2em; }
+  .hero__line--3 { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; padding-left: 1.2em; }
+  .hero__window { width: 1em; height: .6em; }
+  /* the closing invitation: the mark keeps clear of the button */
+  .close:not(.close--base) .close__mark { margin-top: 5vh; margin-bottom: 4vh; }
+}
+/* short phones: tighter chapter type and a shorter photo so the number never reaches the picture */
+@media (max-width: 760px) and (max-height: 760px) {
+  .jl.is-staged .jl__num { font-size: 2.5rem; margin-bottom: .3rem; }
+  .jl.is-staged .jl__ph { height: 30svh; }
+  .jl.is-staged .jl__k { margin-bottom: .7rem; }
+  .jl.is-staged .jl__yr { margin: -.3rem 0 .7rem; }
+  .jl__h { font-size: clamp(1.6rem, 7.4vw, 2.1rem); margin-bottom: .9rem; }
+  .jl__p { font-size: .9rem; line-height: 1.55; }
+  .jl__title { font-size: clamp(2.4rem, 11vw, 3rem); }
+  .jl__intro { font-size: .86rem; line-height: 1.5; }
+  .jl__lead { font-size: .95rem; }
+}
