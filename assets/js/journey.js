@@ -64,7 +64,7 @@
   ];
 
   /* ---------- layout + path (rebuilt for each screen size) ---------- */
-  const svg = $('.jl__svg'), path = $('.jl__path'), nodesG = $('.jl__nodes'), logoBox = $('.jl__logo');
+  const svg = $('.jl__svg'), path = $('.jl__path'), nodesG = $('.jl__nodes'), logoBox = $('.jl__logo'), bg = $('.jl__bg');
   const chs = $$('.jl__ch'), hud = $$('.jl__hud button');
   const T = [1.4, 3.4, 5.4, 7.4];               // when each milestone is reached
   const STOPS = [1.9, 3.9, 5.9, 7.9, 14];       // where each chapter is fully told
@@ -171,6 +171,7 @@
       .to(D, { op: 0, duration: 0.4 }, 12.9);
     // the closing words
     const end = $('.jl__end');
+    tl.fromTo(bg, { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'power2.out' }, 12.2);
     tl.set(end, { autoAlpha: 1 }, 12.9)
       .fromTo($('.jl__k', end), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 12.9)
       .fromTo($$('.jl__final > *', end), { yPercent: 60, opacity: 0, letterSpacing: '.08em' }, { yPercent: 0, opacity: 1, letterSpacing: '0em', duration: 0.6, stagger: 0.15, ease: 'power3.out' }, 13)
@@ -198,7 +199,7 @@
       lastW = innerWidth;
       const p = st ? st.progress : 0;
       st?.kill(true); tl?.kill(); cur = -1;
-      gsap.set([...chs, '.jl__end', logoBox, ...$$('.w > span'), ...$$('.jl__num, .jl__k, .jl__yr, .jl__p, .jl__ph, .jl__open *')], { clearProps: 'all' });
+      gsap.set([...chs, '.jl__end', logoBox, bg, ...$$('.w > span'), ...$$('.jl__num, .jl__k, .jl__yr, .jl__p, .jl__ph, .jl__open *')], { clearProps: 'all' });
       run(); ScrollTrigger.refresh();
       window.scrollTo(0, st.start + (st.end - st.start) * p);
     }, 250);
