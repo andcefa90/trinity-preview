@@ -11,7 +11,8 @@ window.TRINITY = {
     ga4: '',          // e.g. G-XXXXXXX  — configured in Site Settings
     gtm: '',          // e.g. GTM-XXXXXX
     metaPixel: '',
-    email: 'hello@trinitymasterbuilders.com',
+    email: 'info@trinitymasterbuilders.com',
+    license: 'CA License #1094798', // Cali Scaping's CSLB license, as published on caliscaping.com
     phone: '925-381-1815',
   },
 
@@ -98,8 +99,8 @@ window.TRINITY = {
       url: 'https://caliscaping.com/', domain: 'caliscaping.com',
       // Cali Scaping's own project photography
       image: { src: 'assets/img/scaping.webp', alt: 'Cedar deck opening onto a stone-path garden with outdoor kitchen and fire pit' },
-      copy: { badge: '', kicker: 'Professional Landscaping', title: 'Designed to inspire. Built to last.', status: 'Now building', cta: 'Enter Cali Scaping' },
-      vision: ['Landscape design', 'Outdoor kitchens', 'Hardscape + stone', 'Garden lighting'],
+      copy: { badge: '', kicker: 'Professional Landscaping', title: 'Designed to inspire. Built to last.', status: '', cta: 'Enter Cali Scaping' },
+      vision: ['Hardscape', 'Masonry', 'Structural Retaining Walls', 'Carpentry', 'Outdoor Kitchens'],
     },
     home: {
       name: 'Cali Home Improvements', numeral: 'II', status: 'active',
@@ -107,20 +108,20 @@ window.TRINITY = {
       statement: 'Premium kitchen, bath and interior renovations — every room considered, every finish intentional.',
       url: 'https://calihomeimprovements.com/', domain: 'calihomeimprovements.com',
       image: { src: 'assets/img/home-kitchen.jpg', alt: 'Remodeled kitchen with warm under-cabinet lighting' }, // Cali Home Improvements project
-      copy: { badge: '', kicker: 'Interior Remodeling Services', title: 'Designed with vision. Built with precision.', status: 'Now building', cta: 'Enter Cali Home' },
+      copy: { badge: '', kicker: 'Interior Remodeling Services', title: 'Designed with vision. Built with precision.', status: '', cta: 'Enter Cali Home' },
       vision: ['Kitchens', 'Bathrooms', 'Interiors', 'Whole-home remodels'],
     },
     water: {
       name: 'Cali WaterScapes', numeral: 'III',
       status: 'coming_soon', // 'coming_soon' | 'active'  ← switch in WordPress
-      line: 'Custom Pools & Water Features',
+      line: 'Living Waterscapes & Pools',
       url: '', domain: '', // set when the site launches
       image: { src: 'assets/img/water.jpg', alt: 'Courtyard pool glowing at night' }, // PLACEHOLDER
       copy: {
-        coming_soon: { badge: 'Coming soon', kicker: 'Custom Pools & Water Features', title: 'The future of outdoor living is coming.', status: 'Being drawn now', cta: 'Be the first to know' },
-        active: { badge: '', kicker: 'Custom Pools & Water Features', title: 'Water, designed as architecture.', status: 'Now building', cta: 'Enter Cali WaterScapes' },
+        coming_soon: { badge: 'Coming soon · 2028', kicker: 'Living Waterscapes & Pools', title: 'The future of outdoor living is coming.', status: 'Being drawn now', cta: 'Be the first to know' },
+        active: { badge: '', kicker: 'Living Waterscapes & Pools', title: 'Water, designed as architecture.', status: 'Now building', cta: 'Enter Cali WaterScapes' },
       },
-      vision: ['Custom pools', 'Water features', 'Fire + water', 'Light after dark'],
+      vision: ['Custom swimming ponds', 'Pools', 'Fire + water'],
     },
   },
 };

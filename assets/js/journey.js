@@ -76,8 +76,8 @@
     const x = mob ? W * 0.16 : W * 0.52;
     const ys = mob ? [0.2, 0.29, 0.38, 0.47].map((f) => f * H) : [0.24, 0.4, 0.56, 0.72].map((f) => f * H);
     const start = [x, mob ? H * 0.1 : H * 0.08];
-    const s = mob ? Math.min((W * 0.8) / LOGO.box[2], (H * 0.36) / LOGO.box[3]) : (H * 0.5) / LOGO.box[3];
-    const o = mob ? [W * 0.5, H * 0.32] : [W * 0.5, H * 0.39];
+    const s = mob ? Math.min((W * 0.72) / LOGO.box[2], (H * 0.3) / LOGO.box[3]) : (H * 0.5) / LOGO.box[3];
+    const o = mob ? [W * 0.5, H * 0.27] : [W * 0.5, H * 0.39];
     const toScreen = ([lx, ly]) => [o[0] + s * (lx - LOGO.c[0]), o[1] + s * (ly - LOGO.c[1])];
     return { W, H, mob, x, ys, start, s, o, toScreen };
   }

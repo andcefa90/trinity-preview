@@ -456,7 +456,7 @@ em.story__word { color: var(--gold-hi); }
 .path:not(.is-open) .path__mark { width: 78%; }
 .path__mark .tmb, .close__mark .tmb { display: block; width: 100%; height: auto; aspect-ratio: 214 / 202; overflow: visible; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
 .path__k { color: var(--gold-hi); opacity: .8; }
-.path--soon .path__name::after { content: 'Soon'; font: 400 .62rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); border: 1px solid currentColor; padding: .35em .6em; margin-left: .8rem; vertical-align: middle; }
+.path--soon .path__name::after { content: '2028'; font: 400 .62rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); border: 1px solid currentColor; padding: .35em .6em; margin-left: .8rem; vertical-align: middle; }
 .rm .path__slogan, .rm .path__cta { opacity: 1; transform: none; }
 
 /* ==========================================================================
@@ -1265,4 +1265,19 @@ em.story__word { color: var(--gold-hi); }
   .jl__title { font-size: clamp(2.4rem, 11vw, 3rem); }
   .jl__intro { font-size: .86rem; line-height: 1.5; }
   .jl__lead { font-size: .95rem; }
+}
+
+/* home chooser (client: the three worlds' texts must sit at exactly the same height):
+   every panel's slogan keeps two lines of room and the call to action never wraps, so the names line up across panels */
+.paths--home .path:not(.path--tmb) .path__slogan { height: 2.4em; overflow: hidden; }
+.paths--home .path__cta { white-space: nowrap; }
+/* desktop: a closed panel keeps the (invisible) room of its slogan and link, so its name sits exactly where an open one does */
+@media (min-width: 1025px) {
+  .paths--home .path:not(.path--tmb):not(.is-open) .path__slogan, .paths--home .path:not(.path--tmb):not(.is-open) .path__cta { position: static; visibility: hidden; }
+}
+.site__status[hidden] { display: none; }
+/* our story ending on phones: the slogan is longer than the old line, so it sets smaller and the mark sits higher */
+@media (max-width: 760px) {
+  .jl__final { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+  .jl.is-staged .jl__end .jl__k { margin-bottom: .6rem; }
 }

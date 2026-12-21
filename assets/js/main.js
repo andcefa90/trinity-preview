@@ -230,6 +230,7 @@
     const c = key === 'water' ? S.copy[waterLive ? 'active' : 'coming_soon'] : S.copy;
     $$('[data-c]', sec).forEach((e) => (e.textContent = c[e.dataset.c] || ''));
     $$('[data-c="badge"]', sec).forEach((e) => (e.hidden = !c.badge));
+    $$('.site__status', sec).forEach((e) => (e.hidden = !c.status));
     const list = $('[data-c-vision]', sec);
     if (list) list.innerHTML = S.vision.map((v) => `<li>${v}</li>`).join('');
     $$('[data-site-link]', sec).forEach((a) => {
@@ -240,7 +241,8 @@
   });
 
   $$('[data-email]').forEach((a) => { a.href = `mailto:${D.settings.email}`; a.textContent = D.settings.email; });
-  $$('[data-water-tag]').forEach((e) => (e.textContent = waterLive ? '' : 'Soon'));
+  $$('[data-water-tag]').forEach((e) => (e.textContent = waterLive ? '' : '2028'));
+  $$('[data-license]').forEach((e) => (e.textContent = D.settings.license));
   $$('[data-line]').forEach((e) => (e.textContent = D.services[e.dataset.line].line));
   // our services chooser: each world's slogan; the panels lead to that world's section below
   $$('[data-path-page]').forEach((a) => {
