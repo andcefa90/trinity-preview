@@ -118,8 +118,8 @@ window.TRINITY = {
       url: '', domain: '', // set when the site launches
       image: { src: 'assets/img/water.jpg', alt: 'Courtyard pool glowing at night' }, // PLACEHOLDER
       copy: {
-        coming_soon: { badge: 'Coming soon · 2028', kicker: 'Living Waterscapes & Pools', title: 'The future of outdoor living is coming.', status: 'Being drawn now', cta: 'Be the first to know' },
-        active: { badge: '', kicker: 'Living Waterscapes & Pools', title: 'Water, designed as architecture.', status: 'Now building', cta: 'Enter Cali WaterScapes' },
+        coming_soon: { badge: 'Coming soon · 2028', kicker: 'Living Waterscapes & Pools', title: 'The future of outdoor living is coming.', status: '', cta: 'Be the first to know' },
+        active: { badge: '', kicker: 'Living Waterscapes & Pools', title: 'Water, designed as architecture.', status: '', cta: 'Enter Cali WaterScapes' },
       },
       vision: ['Custom swimming ponds', 'Pools', 'Fire + water'],
     },
