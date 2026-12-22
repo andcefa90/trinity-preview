@@ -1281,3 +1281,10 @@ em.story__word { color: var(--gold-hi); }
   .jl__final { font-size: clamp(1.7rem, 8vw, 2.2rem); }
   .jl.is-staged .jl__end .jl__k { margin-bottom: .6rem; }
 }
+/* our story, every phone: the longer chapter copy (Dec 22) needs the compact number and a shorter photo too */
+@media (max-width: 760px) {
+  .jl.is-staged .jl__num { font-size: 2.5rem; margin-bottom: .3rem; }
+  .jl.is-staged .jl__ph { height: 30svh; }
+  .jl.is-staged .jl__k { margin-bottom: .7rem; }
+  .jl.is-staged .jl__yr { margin: -.3rem 0 .7rem; }
+}

@@ -66,15 +66,16 @@
   /* ---------- layout + path (rebuilt for each screen size) ---------- */
   const svg = $('.jl__svg'), path = $('.jl__path'), nodesG = $('.jl__nodes'), logoBox = $('.jl__logo'), bg = $('.jl__bg');
   const chs = $$('.jl__ch'), hud = $$('.jl__hud button');
-  const T = [1.4, 3.4, 5.4, 7.4];               // when each milestone is reached
-  const STOPS = [1.9, 3.9, 5.9, 7.9, 14];       // where each chapter is fully told
+  const T = [1.4, 3.4, 5.4];                    // when each milestone is reached
+  const STOPS = [1.9, 3.9, 5.9];                // where each chapter is fully told (the close has no menu entry)
+  const R = T[T.length - 1] + 1.6;              // the line turns toward the rings
   let tl = null, st = null;
 
   function layout() {
     const W = innerWidth, H = innerHeight, mob = W <= 760;
     // phones: the line runs down the left of the upper half, the photo beside it; the chapter reads below
     const x = mob ? W * 0.16 : W * 0.52;
-    const ys = mob ? [0.2, 0.29, 0.38, 0.47].map((f) => f * H) : [0.24, 0.4, 0.56, 0.72].map((f) => f * H);
+    const ys = mob ? [0.22, 0.34, 0.46].map((f) => f * H) : [0.28, 0.48, 0.68].map((f) => f * H);
     const start = [x, mob ? H * 0.1 : H * 0.08];
     const s = mob ? Math.min((W * 0.72) / LOGO.box[2], (H * 0.3) / LOGO.box[3]) : Math.min((H * 0.5) / LOGO.box[3], (W * 0.5) / LOGO.box[2]); // tall screens (iPad portrait): the width keeps the mark clear of the chapter menu
     const o = mob ? [W * 0.5, H * 0.27] : [W * 0.5, H * 0.39];
@@ -119,7 +120,7 @@
   const words = (el) => $$('.w > span', el);
   let cur = -1;
   const setCh = (t) => {
-    const k = t < T[1] - 0.2 ? 0 : t < T[2] - 0.2 ? 1 : t < T[3] - 0.2 ? 2 : t < 9 ? 3 : 4;
+    const k = T.filter((x, i) => i === 0 || t >= x - 0.2).length - 1;
     if (k === cur) return; cur = k;
     hud.forEach((b, n) => { b.classList.toggle('is-lit', n <= k); b.toggleAttribute('aria-current', n === k); });
   };
@@ -153,31 +154,30 @@
     // opening: the title leaves as the line sets out
     tl.to(words($('.jl__open')), { yPercent: -115, duration: 0.45, stagger: 0.04, ease: 'power2.in' }, 0.2)
       .to($$('.jl__open .eyebrow, .jl__sub, .jl__role, .jl__intro, .jl__cue'), { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 0.2);
-    // four milestones, one line
+    // three milestones, one line
     T.forEach((t, k) => {
       tl.to(D, { drawn: G.nodeLen[k], duration: 1.2, ease: 'power1.inOut' }, t - 1.2);
       lightNode(k, t);
       textIn(chs[k], t - 0.1);
-      if (k < 3) textOut(chs[k], t + 1.3);
+      if (k < T.length - 1) textOut(chs[k], t + 1.3);
     });
     // the line turns toward the centre and draws the three rings, while the path behind it lets go
-    textOut(chs[3], 8.6);
-    tl.to(nodes, { opacity: 0, duration: 0.6 }, 9)
-      .to(D, { drawn: G.total, duration: 3, ease: 'power1.inOut' }, 9)
-      .to(D, { erased: G.approachLen, duration: 2.6, ease: 'power1.inOut' }, 9.3)
+    textOut(chs[T.length - 1], R - 0.4);
+    tl.to(nodes, { opacity: 0, duration: 0.6 }, R)
+      .to(D, { drawn: G.total, duration: 3, ease: 'power1.inOut' }, R)
+      .to(D, { erased: G.approachLen, duration: 2.6, ease: 'power1.inOut' }, R + 0.3)
       // the line becomes the ribbon, and the ribbon the mark
-      .to(D, { w: G.ribbon, duration: 0.8, ease: 'power2.inOut' }, 12)
-      .to(logoBox, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power2.out' }, 12.5)
-      .to(D, { op: 0, duration: 0.4 }, 12.9);
+      .to(D, { w: G.ribbon, duration: 0.8, ease: 'power2.inOut' }, R + 3)
+      .to(logoBox, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power2.out' }, R + 3.5)
+      .to(D, { op: 0, duration: 0.4 }, R + 3.9);
     // the closing words
     const end = $('.jl__end');
-    tl.fromTo(bg, { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'power2.out' }, 12.2);
-    tl.set(end, { autoAlpha: 1 }, 12.9)
-      .fromTo($('.jl__k', end), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, 12.9)
-      .fromTo($$('.jl__final > *', end), { yPercent: 60, opacity: 0, letterSpacing: '.08em' }, { yPercent: 0, opacity: 1, letterSpacing: '0em', duration: 0.6, stagger: 0.15, ease: 'power3.out' }, 13)
-      .fromTo(words($('.jl__lead', end)), { yPercent: 115 }, { yPercent: 0, duration: 0.5, stagger: 0.02, ease: 'power3.out' }, 13.3)
-      .fromTo($$('.jl__brand, .jl__cta', end), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 }, 13.7)
-      .to({}, { duration: 1 }, 14.1);
+    tl.fromTo(bg, { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 1.2, ease: 'power2.out' }, R + 3.2);
+    tl.set(end, { autoAlpha: 1 }, R + 3.9)
+      .fromTo($$('.jl__final > *', end), { yPercent: 60, opacity: 0, letterSpacing: '.08em' }, { yPercent: 0, opacity: 1, letterSpacing: '0em', duration: 0.6, stagger: 0.15, ease: 'power3.out' }, R + 4)
+      .fromTo(words($('.jl__lead', end)), { yPercent: 115 }, { yPercent: 0, duration: 0.5, stagger: 0.02, ease: 'power3.out' }, R + 4.3)
+      .fromTo($$('.jl__cta', end), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12 }, R + 4.7)
+      .to({}, { duration: 1 }, R + 5.1);
     paint();
 
     st = ScrollTrigger.create({ id: 'journey', trigger: J, pin: '.jl__stage', start: 'top top', end: `+=${tl.duration() * 55}%`, scrub: 0.6, animation: tl });
