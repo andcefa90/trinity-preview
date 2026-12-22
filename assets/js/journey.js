@@ -77,8 +77,14 @@
     const x = mob ? W * 0.16 : W * 0.52;
     const ys = mob ? [0.22, 0.34, 0.46].map((f) => f * H) : [0.28, 0.48, 0.68].map((f) => f * H);
     const start = [x, mob ? H * 0.1 : H * 0.08];
-    const s = mob ? Math.min((W * 0.72) / LOGO.box[2], (H * 0.3) / LOGO.box[3]) : Math.min((H * 0.5) / LOGO.box[3], (W * 0.5) / LOGO.box[2]); // tall screens (iPad portrait): the width keeps the mark clear of the chapter menu
-    const o = mob ? [W * 0.5, H * 0.27] : [W * 0.5, H * 0.39];
+    let s = mob ? Math.min((W * 0.72) / LOGO.box[2], (H * 0.3) / LOGO.box[3]) : Math.min((H * 0.5) / LOGO.box[3], (W * 0.5) / LOGO.box[2]); // tall screens (iPad portrait): the width keeps the mark clear of the chapter menu
+    let o = [W * 0.5, H * 0.39];
+    if (mob) {
+      // phones: the mark sits centred in the space between the header and the closing text
+      const top = ($('.nav')?.offsetHeight || 64) + 12, bottom = H * 0.95 - ($('.jl__end')?.offsetHeight || H * 0.35) - 12;
+      s = Math.min(s, (bottom - top - 24) / LOGO.box[3]);
+      o = [W * 0.5, (top + bottom) / 2 - s * (LOGO.box[1] + LOGO.box[3] / 2 - LOGO.c[1])];
+    }
     const toScreen = ([lx, ly]) => [o[0] + s * (lx - LOGO.c[0]), o[1] + s * (ly - LOGO.c[1])];
     return { W, H, mob, x, ys, start, s, o, toScreen };
   }
@@ -126,10 +132,10 @@
   };
 
   function run() {
+    J.classList.add('is-staged');
     const G = build();
     const D = { drawn: 24, erased: 0, w: 2, op: 1 };
     const paint = () => { path.style.strokeDasharray = `${Math.max(0, D.drawn - D.erased)} ${G.total + 20}`; path.style.strokeDashoffset = `${-D.erased}`; path.style.strokeWidth = D.w; path.style.opacity = D.op; };
-    J.classList.add('is-staged');
     gsap.set([...chs, '.jl__end'], { autoAlpha: 0 });
     gsap.set(logoBox, { autoAlpha: 0, scale: 0.96 });
     const nodes = $$('.jl__node', nodesG);
