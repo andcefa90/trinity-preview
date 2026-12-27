@@ -91,6 +91,17 @@ window.TRINITY = {
       body: ['Placeholder body copy. Trinity will replace this sample with a real article before the journal is published.'] },
   ],
 
+  // Options the client is choosing between. The preview shows each one with ?pools=… or ?scaping=… in the address;
+  // once chosen, the winner goes into services and this block can go.
+  options: {
+    pools: { natural: 'Natural Pools', bio: 'Bio Pools', ponds: 'Natural Swimming Ponds' },
+    scaping: {
+      windsor: { src: 'assets/img/options/windsor-garden.webp', alt: 'Stone path through a flowering garden at dusk — Windsor Garden by Cali Scaping' },
+      elegance: { src: 'assets/img/options/elements-of-elegance.webp', alt: 'Lawn, pergola and paved terrace around a hillside home — Elements of Elegance by Cali Scaping' },
+      hillside: { src: 'assets/img/options/hillside-splendor.webp', alt: 'Lit garden with a stone fountain under oak trees — Hillside Splendor by Cali Scaping' },
+    },
+  },
+
   services: {
     scaping: {
       name: 'Cali Scaping', numeral: 'I', status: 'active',
@@ -100,7 +111,7 @@ window.TRINITY = {
       // Cali Scaping's own project photography
       image: { src: 'assets/img/scaping.webp', alt: 'Cedar deck opening onto a stone-path garden with outdoor kitchen and fire pit' },
       copy: { badge: '', kicker: 'Professional Landscaping', title: 'Designed to inspire. Built to last.', status: '', cta: 'Enter Cali Scaping' },
-      vision: ['Hardscape', 'Masonry', 'Structural Retaining Walls', 'Carpentry', 'Outdoor Kitchens'],
+      vision: ['Hardscape', 'Masonry', 'Retaining Walls', 'Carpentry', 'Outdoor Kitchens'],
     },
     home: {
       name: 'Cali Home Improvements', numeral: 'II', status: 'active',
@@ -113,6 +124,7 @@ window.TRINITY = {
     },
     water: {
       name: 'Cali WaterScapes', numeral: 'III',
+      label: 'Pools', // the word beside Landscape and Home on the home page
       status: 'coming_soon', // 'coming_soon' | 'active'  ← switch in WordPress
       line: 'Living Waterscapes & Pools',
       url: '', domain: '', // set when the site launches

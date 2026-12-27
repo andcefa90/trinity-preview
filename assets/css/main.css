@@ -316,7 +316,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .site__title a[href]:hover em { color: var(--gold-hi); transition: color .6s var(--ease); }
 .mark--site.has-focus .ring:not(.is-focus) { opacity: .32; }
 .tag[hidden] { display: none; }
-.site__line { font: 400 clamp(1.4rem, 2.4vw, 2.6rem)/1.1 var(--serif); margin: 1.6rem 0 0; max-width: 22ch; color: var(--gold-hi); }
+.site__line { font: 400 clamp(1.4rem, 2.4vw, 2.6rem)/1.1 var(--serif); margin: 1.6rem 0 0; color: var(--gold-hi); }
+.site__line span { white-space: nowrap; }
 .site__foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--gutter); display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
 .site__vision { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 2.2rem; opacity: .7; }
 .site__vision li::before { content: '— '; color: var(--gold-hi); }
@@ -1288,3 +1289,6 @@ em.story__word { color: var(--gold-hi); }
   .jl.is-staged .jl__k { margin-bottom: .7rem; }
   .jl.is-staged .jl__yr { margin: -.3rem 0 .7rem; }
 }
+
+/* a long Water label (Natural Swimming Ponds) folds onto two lines in the chooser */
+.path__name.is-long { white-space: normal; max-width: 9em; }

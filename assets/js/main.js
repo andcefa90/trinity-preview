@@ -218,6 +218,11 @@
      CONTENT (rendered from the CMS payload)
      ========================================================================== */
   if ($('#heroImg')) setImg($('#heroImg'), D.hero.image, D.hero.alt, { eager: true });
+  // the client compares options on the real pages: ?pools=natural|bio|ponds, ?scaping=windsor|elegance|hillside
+  const Q = new URLSearchParams(location.search), O = D.options || {};
+  if (O.pools?.[Q.get('pools')]) D.services.water.label = O.pools[Q.get('pools')];
+  if (O.scaping?.[Q.get('scaping')]) D.services.scaping.image = O.scaping[Q.get('scaping')];
+  $$('[data-water-label]').forEach((e) => { e.textContent = D.services.water.label + (e.dataset.waterLabel || ''); e.classList.toggle('is-long', D.services.water.label.length > 12); });
   $$('[data-src-key]').forEach((img) => { const s = D.services[img.dataset.srcKey]; setImg(img, s.image.src, s.image.alt); });
   $$('[data-statement]').forEach((e) => (e.textContent = D.services[e.dataset.statement].statement));
   $$('[data-domain]').forEach((e) => (e.textContent = D.services[e.dataset.domain].domain));
@@ -229,6 +234,8 @@
     const key = sec.dataset.service, S = D.services[key];
     const c = key === 'water' ? S.copy[waterLive ? 'active' : 'coming_soon'] : S.copy;
     $$('[data-c]', sec).forEach((e) => (e.textContent = c[e.dataset.c] || ''));
+    // slogans break only between their phrases (Designed to inspire. / Built to last.), never mid-phrase
+    $$('.site__line', sec).forEach((e) => (e.innerHTML = c.title.split(/(?<=[.,])\s+/).map((p) => `<span>${p}</span>`).join(' ')));
     $$('[data-c="badge"]', sec).forEach((e) => (e.hidden = !c.badge));
     $$('.site__status', sec).forEach((e) => (e.hidden = !c.status));
     const list = $('[data-c-vision]', sec);
