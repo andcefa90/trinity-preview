@@ -163,7 +163,7 @@
     const c = tmbSource.cloneNode(true);
     c.id = id; c.setAttribute('class', 'tmb'); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('role');
     c.innerHTML = c.innerHTML.replace(/tmbC(\d)/g, `${id}C$1`).replace(/tmbShine/g, `${id}Shine`);
-    host.appendChild(c);
+    host.prepend(c); // the licensed wordmark (client) stays under the rings
     return tmbParts(c), c;
   };
   if (trioMark) tmbParts(trioMark);
@@ -783,6 +783,8 @@
         { opacity: 1, scale: 1, rotation: 0, stagger: 0.12, duration: 0.5, ease: 'power3.out' })
       .fromTo(T.icons, { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, stagger: 0.1, duration: 0.3, ease: 'back.out(2)' }, '-=0.15')
       .fromTo(T.shines, { opacity: 0 }, { opacity: 1, duration: 0.05 });
+    const word = svg.parentNode.querySelector('.tmb-word');
+    if (word) gsap.fromTo(word, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.9, ease: 'power3.out', scrollTrigger: st });
   }
   // the mark breathes and catches the light; under the pointer it glows and the light runs across it (it never turns)
   function alive(svg, area, trigger) {
