@@ -99,6 +99,7 @@ window.TRINITY = {
       windsor: { src: 'assets/img/options/windsor-garden.webp', alt: 'Stone path through a flowering garden at dusk — Windsor Garden by Cali Scaping' },
       elegance: { src: 'assets/img/options/elements-of-elegance.webp', alt: 'Lawn, pergola and paved terrace around a hillside home — Elements of Elegance by Cali Scaping' },
       hillside: { src: 'assets/img/options/hillside-splendor.webp', alt: 'Lit garden with a stone fountain under oak trees — Hillside Splendor by Cali Scaping' },
+      deck: { src: 'assets/img/options/deck-ia.webp', alt: 'Cedar deck over a planted garden with flagstone paths, a fire pit and an outdoor kitchen by Cali Scaping' },
     },
   },
 
