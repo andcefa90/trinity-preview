@@ -50,10 +50,10 @@ window.TRINITY = {
 
   // The photograph each page opens with (Trinity's own projects) — replace as new photography arrives
   pages: {
-    'our-story': { image: 'assets/img/scaping.webp' },
+    'our-story': { image: 'assets/img/scaping-deck.webp' },
     'johan-portrait': { image: 'assets/img/story/story-award.jpg' }, // from Trinity's Instagram until a portrait session
     'our-brands': { image: 'assets/img/hero.jpg' },
-    'journal': { image: 'assets/img/scaping.webp' },
+    'journal': { image: 'assets/img/scaping-deck.webp' },
     'start-a-project': { image: 'assets/img/hero.jpg' },
   },
 
@@ -73,7 +73,7 @@ window.TRINITY = {
   // Journal — SAMPLE entries (published: false) that show the layout until real articles are written.
   // In WordPress these become Posts; nothing here is a real article yet.
   journal: [
-    { slug: 'designing-outdoor-rooms', published: false, category: 'Landscape design', date: '2026-12-01', image: 'assets/img/scaping.webp',
+    { slug: 'designing-outdoor-rooms', published: false, category: 'Landscape design', date: '2026-12-01', image: 'assets/img/scaping-deck.webp',
       title: 'Sample article — designing an outdoor room',
       intro: 'Placeholder introduction. This sample shows how a landscape design article will look in the journal.',
       body: ['Placeholder body copy. Trinity will replace this sample with a real article before the journal is published.', 'Articles can mix paragraphs, photography and pull quotes in the same editorial layout used across the site.'] },
