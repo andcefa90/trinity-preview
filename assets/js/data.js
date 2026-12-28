@@ -60,7 +60,7 @@ window.TRINITY = {
   // Selected projects — Trinity's own photography, newest first. `division` picks the label and the services page.
   // The story/* crops come from Trinity's Instagram until the original files arrive.
   projects: [
-    { division: 'scaping', src: 'assets/img/scaping.webp', alt: 'Cedar deck opening onto a stone-path garden with outdoor kitchen and fire pit' },
+    { division: 'scaping', src: 'assets/img/scaping-deck.webp', alt: 'Cedar deck over a planted garden with flagstone paths, a fire pit and an outdoor kitchen' },
     { division: 'home', src: 'assets/img/home-kitchen.jpg', alt: 'Remodeled kitchen with warm under-cabinet lighting' },
     { division: 'scaping', src: 'assets/img/story/story-house.jpg', alt: 'Terraced hillside garden with flagstone paths and a horizontal cedar fence' },
     { division: 'home', src: 'assets/img/story/story-bath.jpg', alt: 'Remodeled bathroom with backlit vanity mirror and veined stone walls' },
@@ -110,7 +110,7 @@ window.TRINITY = {
       statement: 'Award-winning landscape design — outdoor rooms composed, built and lit as one.',
       url: 'https://caliscaping.com/', domain: 'caliscaping.com',
       // Cali Scaping's own project photography
-      image: { src: 'assets/img/scaping.webp', alt: 'Cedar deck opening onto a stone-path garden with outdoor kitchen and fire pit' },
+      image: { src: 'assets/img/scaping-deck.webp', alt: 'Cedar deck over a planted garden with flagstone paths, a fire pit and an outdoor kitchen' }, // the deck retouched (client chose it): no ladder, planted garden
       copy: { badge: '', kicker: 'Professional Landscaping', title: 'Designed to inspire. Built to last.', status: '', cta: 'Enter Cali Scaping' },
       vision: ['Hardscape', 'Masonry', 'Retaining Walls', 'Carpentry', 'Outdoor Kitchens'],
     },
@@ -125,7 +125,7 @@ window.TRINITY = {
     },
     water: {
       name: 'Cali WaterScapes', numeral: 'III',
-      label: 'Pools', // the word beside Landscape and Home on the home page
+      label: 'Natural Pools', // the word beside Landscape and Home on the home page (client chose it from the options)
       status: 'coming_soon', // 'coming_soon' | 'active'  ← switch in WordPress
       line: 'Living Waterscapes & Pools',
       url: '', domain: '', // set when the site launches
