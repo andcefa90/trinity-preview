@@ -1217,6 +1217,8 @@ em.story__word { color: var(--gold-hi); }
   .jl__sub { font-size: 1.35rem; }
   .jl__intro { font-size: .92rem; margin-left: auto; margin-right: auto; }
   .jl.is-staged .jl__open { top: 30%; }
+  /* Johan's portrait (client, Dec 30) sits in the same spot as the chapter photos; the opening block starts higher */
+  .jl.is-staged .jl__open .jl__ph { top: calc(var(--navh) - 30svh + 3svh); }
 }
 
 /* home: the chooser closes the page on cream; Trinity's panel is the narrower, light one so the three worlds read larger */

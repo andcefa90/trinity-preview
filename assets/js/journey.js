@@ -159,7 +159,7 @@
 
     // opening: the title leaves as the line sets out
     tl.to(words($('.jl__open')), { yPercent: -115, duration: 0.45, stagger: 0.04, ease: 'power2.in' }, 0.2)
-      .to($$('.jl__open .eyebrow, .jl__sub, .jl__role, .jl__intro, .jl__cue'), { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 0.2);
+      .to($$('.jl__open .eyebrow, .jl__sub, .jl__role, .jl__intro, .jl__cue, .jl__open .jl__ph'), { opacity: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 0.2);
     // three milestones, one line
     T.forEach((t, k) => {
       tl.to(D, { drawn: G.nodeLen[k], duration: 1.2, ease: 'power1.inOut' }, t - 1.2);
