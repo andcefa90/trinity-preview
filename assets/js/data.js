@@ -51,7 +51,7 @@ window.TRINITY = {
   // The photograph each page opens with (Trinity's own projects) — replace as new photography arrives
   pages: {
     'our-story': { image: 'assets/img/scaping-deck.webp' },
-    'johan-portrait': { image: 'assets/img/story/johan-portrait.jpg' }, // the client's own portraits (Dec 30)
+    'johan-portrait': { image: 'assets/img/story/johan-headshot.jpg' }, // the client's own portraits (Dec 30)
     'our-brands': { image: 'assets/img/hero.jpg' },
     'journal': { image: 'assets/img/scaping-deck.webp' },
     'start-a-project': { image: 'assets/img/hero.jpg' },
