@@ -272,6 +272,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
 .logo--scaping { --logo: url("../img/logos/cali-scaping.png"); --ar: 1.070; }
 .logo--home { --logo: url("../img/logos/cali-home.svg"); --ar: 1.144; }
+/* Our Brands: the Cali Home mark without the license line (client, Dec 30) */
+.logo--home-nolic { --logo: url("../img/logos/cali-home-nolic.svg"); }
 .logo--water { --logo: url("../img/logos/cali-water.svg"); --ar: 1.311; }
 .logo--tmb { --logo: url("../img/logos/tmb-mono.svg"); --ar: 1.056; }
 .trio__logo { --h: clamp(2.6rem, 4.4vw, 4.2rem); grid-column: 3; grid-row: 1 / span 2; color: var(--umber); opacity: .78; transition: opacity .6s var(--ease), transform .8s var(--ease); }
@@ -457,7 +459,7 @@ em.story__word { color: var(--gold-hi); }
 .path:not(.is-open) .path__mark { width: 78%; }
 .path__mark .tmb, .close__mark .tmb { display: block; width: 100%; height: auto; aspect-ratio: 214 / 202; overflow: visible; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
 .path__k { color: var(--gold-hi); opacity: .8; }
-.path--soon .path__name::after { content: '2028'; font: 400 .62rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); border: 1px solid currentColor; padding: .35em .6em; margin-left: .8rem; vertical-align: middle; }
+.path--soon .path__name::after { content: 'Coming in 2028'; font: 400 .62rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-hi); border: 1px solid currentColor; padding: .35em .6em; margin-left: .8rem; vertical-align: middle; }
 .rm .path__slogan, .rm .path__cta { opacity: 1; transform: none; }
 
 /* ==========================================================================
@@ -632,6 +634,7 @@ em.story__word { color: var(--gold-hi); }
 .close__nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; align-content: start; }
 .close__nav a { text-decoration: none; font-size: .95rem; opacity: .75; transition: opacity .3s; }
 .close__nav a:hover { opacity: 1; }
+.close__nav .close__hours { font-size: .82rem; line-height: 1.6; opacity: .55; margin-top: .3rem; }
 .close__base { align-items: start; }
 .close--base { padding-top: 8vh; background: var(--ink); color: var(--bone); }
 .close--base > .eyebrow, .close--base > .close__title, .close--base > .btn, .close--base > .close__mark { display: none; }
@@ -1191,6 +1194,8 @@ em.story__word { color: var(--gold-hi); }
 .start--jobber .start__grid { margin-top: 0; }
 .start--jobber .start__talk { margin-top: 2.6rem; color: var(--ink); }
 .start--jobber .start__talk a { color: var(--gold-lo); }
+.start__talk .start__meta { margin-top: 1rem; line-height: 1.8; letter-spacing: .12em; text-transform: uppercase; }
+.start__talk .start__meta + .start__meta { margin-top: .2rem; }
 .start__form .eyebrow { margin: 0 0 1.6rem; }
 .start__form iframe { width: 100%; border: 0; }
 @media (max-width: 1024px) { .start--jobber .start__grid { grid-template-columns: 1fr; gap: 0; } .start--jobber .start__talk { order: 2; margin-top: 3rem; } }
@@ -1235,7 +1240,7 @@ em.story__word { color: var(--gold-hi); }
 .paths--home .path__media::after { background: linear-gradient(to top, rgba(14,9,5,.82) 0%, rgba(14,9,5,.12) 45%, rgba(14,9,5,0)); }
 
 /* the closing invitation (Our brands, Journal): over one of Trinity's own gardens, until the drone photo arrives */
-.close:not(.close--base) { background: linear-gradient(90deg, rgba(22,16,10,.86) 0%, rgba(22,16,10,.6) 50%, rgba(22,16,10,.4) 100%), linear-gradient(to bottom, rgba(22,16,10,0) 55%, rgba(22,16,10,.9) 82%), url(../img/story-open.jpg) center 40% / cover no-repeat, var(--ink); color: var(--bone); }
+.close:not(.close--base) { background: linear-gradient(90deg, rgba(22,16,10,.86) 0%, rgba(22,16,10,.6) 50%, rgba(22,16,10,.4) 100%), linear-gradient(to bottom, rgba(22,16,10,0) 55%, rgba(22,16,10,.9) 82%), url(../img/scaping-hillside-dusk.jpg) center 55% / cover no-repeat, var(--ink); color: var(--bone); }
 .close:not(.close--base) .close__title em { color: var(--gold-hi); }
 .close:not(.close--base) .btn--dark { background: var(--bone); color: var(--ink); border-color: var(--bone); }
 .close:not(.close--base) .close__base { border-top-color: rgba(241,232,217,.18); }
@@ -1305,3 +1310,6 @@ em.story__word { color: var(--gold-hi); }
 
 /* a long Water label (Natural Swimming Ponds) folds onto two lines in the chooser */
 .path__name.is-long { white-space: normal; max-width: 9em; }
+
+/* Hillside Splendor (client, Dec 30): the narrow panel frames the lit fountain, not the slope behind it */
+.path[data-path="scaping"] .path__media img { object-position: 36% 60%; }

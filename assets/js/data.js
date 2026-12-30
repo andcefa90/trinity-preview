@@ -21,7 +21,7 @@ window.TRINITY = {
   // Our story — Trinity's own copy, one beat per scroll step.
   // `chapter` indexes story.chapters; body may use <b> for emphasis; the last beat closes on the Trinity mark.
   story: {
-    intro: { image: 'assets/img/story-open.jpg', tagline: 'Behind every project we build' }, // a Cali Scaping garden and deck
+    intro: { image: 'assets/img/scaping-hillside-dusk.jpg', tagline: 'Behind every project we build' }, // Hillside Splendor by Cali Scaping (the old deck photo showed a ladder)
     chapters: [
       { logos: ['tmb'], name: 'Trinity Master Builders' },
       { logos: ['scaping'], name: 'Cali Scaping' },
@@ -50,17 +50,17 @@ window.TRINITY = {
 
   // The photograph each page opens with (Trinity's own projects) — replace as new photography arrives
   pages: {
-    'our-story': { image: 'assets/img/scaping-deck.webp' },
+    'our-story': { image: 'assets/img/scaping-hillside.webp' },
     'johan-portrait': { image: 'assets/img/story/johan-overlook.jpg' }, // the client's full-length portrait (Dec 30)
     'our-brands': { image: 'assets/img/hero.jpg' },
-    'journal': { image: 'assets/img/scaping-deck.webp' },
+    'journal': { image: 'assets/img/scaping-hillside.webp' },
     'start-a-project': { image: 'assets/img/hero.jpg' },
   },
 
   // Selected projects — Trinity's own photography, newest first. `division` picks the label and the services page.
   // The story/* crops come from Trinity's Instagram until the original files arrive.
   projects: [
-    { division: 'scaping', src: 'assets/img/scaping-deck.webp', alt: 'Cedar deck over a planted garden with flagstone paths, a fire pit and an outdoor kitchen' },
+    { division: 'scaping', src: 'assets/img/scaping-hillside.webp', alt: 'Lit garden with a stone fountain under oak trees — Hillside Splendor by Cali Scaping' },
     { division: 'home', src: 'assets/img/home-kitchen.jpg', alt: 'Remodeled kitchen with warm under-cabinet lighting' },
     { division: 'scaping', src: 'assets/img/story/story-house.jpg', alt: 'Terraced hillside garden with flagstone paths and a horizontal cedar fence' },
     { division: 'home', src: 'assets/img/story/story-bath.jpg', alt: 'Remodeled bathroom with backlit vanity mirror and veined stone walls' },
@@ -73,7 +73,7 @@ window.TRINITY = {
   // Journal — SAMPLE entries (published: false) that show the layout until real articles are written.
   // In WordPress these become Posts; nothing here is a real article yet.
   journal: [
-    { slug: 'designing-outdoor-rooms', published: false, category: 'Landscape design', date: '2026-12-01', image: 'assets/img/scaping-deck.webp',
+    { slug: 'designing-outdoor-rooms', published: false, category: 'Landscape design', date: '2026-12-01', image: 'assets/img/scaping-hillside.webp',
       title: 'Sample article — designing an outdoor room',
       intro: 'Placeholder introduction. This sample shows how a landscape design article will look in the journal.',
       body: ['Placeholder body copy. Trinity will replace this sample with a real article before the journal is published.', 'Articles can mix paragraphs, photography and pull quotes in the same editorial layout used across the site.'] },
@@ -110,7 +110,7 @@ window.TRINITY = {
       statement: 'Award-winning landscape design — outdoor rooms composed, built and lit as one.',
       url: 'https://caliscaping.com/', domain: 'caliscaping.com',
       // Cali Scaping's own project photography
-      image: { src: 'assets/img/scaping-deck.webp', alt: 'Cedar deck over a planted garden with flagstone paths, a fire pit and an outdoor kitchen' }, // the deck retouched (client chose it): no ladder, planted garden
+      image: { src: 'assets/img/scaping-hillside.webp', alt: 'Lit garden with a stone fountain under oak trees — Hillside Splendor by Cali Scaping' }, // client (Dec 30): the retouched deck looked AI, so a real project instead
       copy: { badge: '', kicker: 'Professional Landscaping', title: 'Designed to inspire. Built to last.', status: '', cta: 'Enter Cali Scaping' },
       vision: ['Hardscape', 'Masonry', 'Retaining Walls', 'Carpentry', 'Outdoor Kitchens'],
     },
@@ -125,14 +125,14 @@ window.TRINITY = {
     },
     water: {
       name: 'Cali WaterScapes', numeral: 'III',
-      label: 'Natural Pools', // the word beside Landscape and Home on the home page (client chose it from the options)
+      label: 'Waters', // the word beside Landscape and Home on the home page (client, Dec 30: Waters, not Natural Pools)
       status: 'coming_soon', // 'coming_soon' | 'active'  ← switch in WordPress
       line: 'Living Waterscapes & Pools',
       url: '', domain: '', // set when the site launches
       image: { src: 'assets/img/water.jpg', alt: 'Courtyard pool glowing at night' }, // PLACEHOLDER
       copy: {
-        coming_soon: { badge: 'Coming soon · 2028', kicker: 'Living Waterscapes & Pools', title: 'Rooted in nature. Alive with water.', status: '', cta: 'Be the first to know' },
-        active: { badge: '', kicker: 'Living Waterscapes & Pools', title: 'Rooted in nature. Alive with water.', status: '', cta: 'Enter Cali WaterScapes' },
+        coming_soon: { badge: 'Coming in 2028', kicker: 'Living Waterscapes & Pools', title: 'Designed with nature. Built for life.', status: '', cta: 'Be the first to know' },
+        active: { badge: '', kicker: 'Living Waterscapes & Pools', title: 'Designed with nature. Built for life.', status: '', cta: 'Enter Cali WaterScapes' },
       },
       vision: ['Custom swimming ponds', 'Pools', 'Fire + water'],
     },
@@ -143,7 +143,7 @@ window.TRINITY = {
 // Both are Trinity's own copy; the story article is built from the story beats so the words stay in one place.
 // No dates are set: the client has not dated these pieces.
 TRINITY.journal.unshift(
-  { slug: 'our-story', published: true, category: 'Our story', image: 'assets/img/story-open.jpg',
+  { slug: 'our-story', published: true, category: 'Our story', image: 'assets/img/scaping-hillside-dusk.jpg',
     title: 'Built from the ground up—literally.',
     intro: 'What started as a passion for transforming outdoor spaces evolved into a full-service building group, shaped by our clients’ trust and backed by years of licensed craftsmanship.',
     // the last beat's title was a second slogan; the site keeps one (One vision — one complete transformation)

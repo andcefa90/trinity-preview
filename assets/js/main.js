@@ -248,7 +248,7 @@
   });
 
   $$('[data-email]').forEach((a) => { a.href = `mailto:${D.settings.email}`; a.textContent = D.settings.email; });
-  $$('[data-water-tag]').forEach((e) => (e.textContent = waterLive ? '' : '2028'));
+  $$('[data-water-tag]').forEach((e) => (e.textContent = waterLive ? '' : 'Coming in 2028'));
   $$('[data-license]').forEach((e) => (e.textContent = D.settings.license));
   $$('[data-line]').forEach((e) => (e.textContent = D.services[e.dataset.line].line));
   // our services chooser: each world's slogan; the panels lead to that world's section below
