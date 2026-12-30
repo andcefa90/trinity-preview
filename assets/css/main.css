@@ -1296,5 +1296,10 @@ em.story__word { color: var(--gold-hi); }
   .jl.is-staged .jl__yr { margin: -.3rem 0 .7rem; }
 }
 
+/* our story, the smallest phones: the client's final chapter 01 copy (Dec 30) is longer, so the photo gets shorter to keep clear of the number */
+@media (max-width: 760px) and (max-height: 700px) {
+  .jl.is-staged .jl__ph { height: 22svh; }
+}
+
 /* a long Water label (Natural Swimming Ponds) folds onto two lines in the chooser */
 .path__name.is-long { white-space: normal; max-width: 9em; }
