@@ -153,7 +153,7 @@ TRINITY.journal.unshift(
     intro: 'Today, Trinity Master Builders unites three specialized divisions under a single standard of excellence.',
     body: [
       { h: 'One team, three specialized divisions' },
-      'Landscape, home and water each have their own specialists—<b>Cali Scaping, Cali Home Improvements and Cali WaterScapes</b>—under one roof and one standard of excellence.',
+      'Landscape, home and waters each have their own specialists—<b>Cali Scaping, Cali Home Improvements and Cali WaterScapes</b>—under one roof and one standard of excellence.',
       { h: 'Licensed, not rushed' },
       'When clients asked us to take their homes inside, the demand was there, but <b>we refused to rush.</b> Full structural remodeling demands specialized licensing, deeper technical mastery and proven field experience—so we earned our advanced contractor credentials first.',
       { h: 'From the land to the last room' },
