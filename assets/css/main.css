@@ -1313,3 +1313,8 @@ em.story__word { color: var(--gold-hi); }
 
 /* Hillside Splendor (client, Dec 30): the narrow panel frames the lit fountain, not the slope behind it */
 .path[data-path="scaping"] .path__media img { object-position: 36% 60%; }
+
+/* our story on portrait tablets: the chapter photo reaches the index, so the index keeps only its numbers */
+@media (min-width: 761px) and (max-width: 960px) {
+  .jl__hud small { display: none; }
+}

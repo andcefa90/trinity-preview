@@ -50,17 +50,17 @@ window.TRINITY = {
 
   // The photograph each page opens with (Trinity's own projects) — replace as new photography arrives
   pages: {
-    'our-story': { image: 'assets/img/scaping-hillside.webp' },
+    'our-story': { image: 'assets/img/scaping-hillside-hd.webp' },
     'johan-portrait': { image: 'assets/img/story/johan-overlook.jpg' }, // the client's full-length portrait (Dec 30)
     'our-brands': { image: 'assets/img/hero.jpg' },
-    'journal': { image: 'assets/img/scaping-hillside.webp' },
+    'journal': { image: 'assets/img/scaping-hillside-hd.webp' },
     'start-a-project': { image: 'assets/img/hero.jpg' },
   },
 
   // Selected projects — Trinity's own photography, newest first. `division` picks the label and the services page.
   // The story/* crops come from Trinity's Instagram until the original files arrive.
   projects: [
-    { division: 'scaping', src: 'assets/img/scaping-hillside.webp', alt: 'Lit garden with a stone fountain under oak trees — Hillside Splendor by Cali Scaping' },
+    { division: 'scaping', src: 'assets/img/scaping-hillside-hd.webp', alt: 'Lit garden with a stone fountain under oak trees — Hillside Splendor by Cali Scaping' },
     { division: 'home', src: 'assets/img/home-kitchen.jpg', alt: 'Remodeled kitchen with warm under-cabinet lighting' },
     { division: 'scaping', src: 'assets/img/story/story-house.jpg', alt: 'Terraced hillside garden with flagstone paths and a horizontal cedar fence' },
     { division: 'home', src: 'assets/img/story/story-bath.jpg', alt: 'Remodeled bathroom with backlit vanity mirror and veined stone walls' },
@@ -73,7 +73,7 @@ window.TRINITY = {
   // Journal — SAMPLE entries (published: false) that show the layout until real articles are written.
   // In WordPress these become Posts; nothing here is a real article yet.
   journal: [
-    { slug: 'designing-outdoor-rooms', published: false, category: 'Landscape design', date: '2026-12-01', image: 'assets/img/scaping-hillside.webp',
+    { slug: 'designing-outdoor-rooms', published: false, category: 'Landscape design', date: '2026-12-01', image: 'assets/img/scaping-hillside-hd.webp',
       title: 'Sample article — designing an outdoor room',
       intro: 'Placeholder introduction. This sample shows how a landscape design article will look in the journal.',
       body: ['Placeholder body copy. Trinity will replace this sample with a real article before the journal is published.', 'Articles can mix paragraphs, photography and pull quotes in the same editorial layout used across the site.'] },
@@ -110,7 +110,7 @@ window.TRINITY = {
       statement: 'Award-winning landscape design — outdoor rooms composed, built and lit as one.',
       url: 'https://caliscaping.com/', domain: 'caliscaping.com',
       // Cali Scaping's own project photography
-      image: { src: 'assets/img/scaping-hillside.webp', alt: 'Lit garden with a stone fountain under oak trees — Hillside Splendor by Cali Scaping' }, // client (Dec 30): the retouched deck looked AI, so a real project instead
+      image: { src: 'assets/img/scaping-hillside-hd.webp', alt: 'Lit garden with a stone fountain under oak trees — Hillside Splendor by Cali Scaping' }, // client (Dec 30): the retouched deck looked AI, so a real project instead
       copy: { badge: '', kicker: 'Professional Landscaping', title: 'Designed to inspire. Built to last.', status: '', cta: 'Enter Cali Scaping' },
       vision: ['Hardscape', 'Masonry', 'Retaining Walls', 'Carpentry', 'Outdoor Kitchens'],
     },
